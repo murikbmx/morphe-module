@@ -1,7 +1,6 @@
 Gboard: 18.5.4.993608717-release-arm64-v8a  
 GooglePhotos: 7.92.0.977185651  
-⚠️ ProtonVPN не собран: не удалось скачать оригинал. Нужна версия **5.22.3.0** (all).  
-Скачайте её, например, с https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn и загрузите в релиз 'stock-apks' с именем `ch.protonvpn.android-5.22.3.0-all.apk` (или `.apkm` для split-архива), затем запустите сборку снова.  
+ProtonVPN: 5.22.3.0  
 YouTube: 21.30.216  
 Default Morphe settings for YouTube:  
 - morphe_shorts_quality_default_wifi = 1080
@@ -154,6 +153,3 @@ This release was produced automatically. Runtime regressions that cannot be
 detected by compilation should be reported in this repository.
 
 </details>  
-
-Без изменений, перенесено из релиза 41:  
-- proton-vpn-hxreborn-v5.21.9.0-arm64-v8a.apk  
