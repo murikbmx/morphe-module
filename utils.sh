@@ -1004,6 +1004,10 @@ build_rv() {
 		p_patcher_args=("${p_patcher_args[@]//-[ei] ${microg_patch}/}")
 	fi
 
+	# patches version for file names and module.prop, e.g. "1.5.0" from ".../patches-1.5.0.mpp"
+	local patches_ver
+	patches_ver=$(basename "${args[ptjar]}") patches_ver=${patches_ver#patches-} patches_ver=${patches_ver%.*}
+
 	if [ -n "${args[settings_defaults]}" ]; then
 		local sd_jar="${TEMP_DIR}/${app_name_l}-${args[rv_brand],,}-settings.${args[ptjar]##*.}" sd_op
 		sd_jar=${sd_jar// /-}
@@ -1087,7 +1091,7 @@ build_rv() {
 			fi
 		fi
 
-		local apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}.apk"
+		local apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}-${patches_ver}.apk"
 		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
 			if ! patch_apk "$stock_apk" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
 				epr "Building '${table}' failed!"
@@ -1111,8 +1115,6 @@ build_rv() {
 
 		module_config "$base_template" "$pkg_name" "$version" "$arch"
 
-		local patches_ver
-		patches_ver=$(basename "$patches_jar") patches_ver=${patches_ver#patches-} patches_ver=${patches_ver%.*}
 		module_prop \
 			"${args[module_prop_name]}" \
 			"${app_name} ${args[rv_brand]}" \
@@ -1121,7 +1123,7 @@ build_rv() {
 			"https://raw.githubusercontent.com/${GITHUB_REPOSITORY-}/${UPDATE_BRANCH:-update}/${upj}" \
 			"$base_template"
 
-		local module_output="${app_name_l}-${rv_brand_f}-module-v${ver_arch}.zip"
+		local module_output="${app_name_l}-${rv_brand_f}-module-v${ver_arch}-${patches_ver}.zip"
 		pr "Packing module ${table}"
 		cp -f "$patched_apk" "${base_template}/base.apk"
 
