@@ -915,6 +915,8 @@ build_rv() {
 	elif [ "$mode_arg" = both ]; then
 		build_mode_arr=(apk module)
 	fi
+	# root apk: patched like the module (original package name, no MicroG), but a full apk with native libs
+	if [ "${args[root_apk]}" = true ]; then build_mode_arr+=(root); fi
 
 	pr "Choosing version '${version}' for ${table}"
 	local version_f=${version// /}
@@ -1029,7 +1031,7 @@ build_rv() {
 	for build_mode in "${build_mode_arr[@]}"; do
 		patcher_args=("${p_patcher_args[@]}")
 		pr "Building '${table}' in '$build_mode' mode"
-		if [ -n "$microg_patch" ] || [ -n "${args[module_excluded_patches]}${args[apk_excluded_patches]}" ]; then
+		if [ -n "$microg_patch" ] || [ -n "${args[module_excluded_patches]}${args[apk_excluded_patches]}" ] || [ "${args[root_apk]}" = true ]; then
 			patched_apk="${TEMP_DIR}/${app_name_l}-${rv_brand_f}-${ver_arch}-${build_mode}.apk"
 		else
 			patched_apk="${TEMP_DIR}/${app_name_l}-${rv_brand_f}-${ver_arch}.apk"
@@ -1040,7 +1042,7 @@ build_rv() {
 				patcher_args+=("-e \"${microg_patch}\"")
 			fi
 			if [ -n "${args[apk_excluded_patches]}" ]; then patcher_args+=("$(join_args "${args[apk_excluded_patches]}" -d)"); fi
-		elif [ "$build_mode" = "module" ]; then
+		elif [ "$build_mode" = "module" ] || [ "$build_mode" = "root" ]; then
 			if [ -n "$microg_patch" ]; then
 				patcher_args+=("-d \"${microg_patch}\"")
 			fi
@@ -1095,6 +1097,7 @@ build_rv() {
 		# with a root apk next to it, the non-root apk gets a '-non-root' suffix
 		local apk_sfx=""
 		if [ "${args[root_apk]}" = true ]; then apk_sfx="-non-root"; fi
+		if [ "$build_mode" = root ]; then apk_sfx="-root"; fi
 		local apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}-${patches_ver}${apk_sfx}.apk"
 		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
 			if ! patch_apk "$stock_apk" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
@@ -1103,20 +1106,14 @@ build_rv() {
 				return 0
 			fi
 		fi
-		if [ "$build_mode" = apk ]; then
+		if [ "$build_mode" = apk ] || [ "$build_mode" = root ]; then
 			if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
 				mv -f "$patched_apk" "$apk_output"
 			else
 				cp -f "$patched_apk" "$apk_output"
 			fi
-			pr "Built ${table} (non-root): '${apk_output}'"
+			pr "Built ${table} (${build_mode/apk/non-root} apk): '${apk_output}'"
 			continue
-		fi
-		# the module's apk (original package name, no MicroG) also as a standalone apk for root users
-		if [ "${args[root_apk]}" = true ]; then
-			local root_apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}-${patches_ver}-root.apk"
-			cp -f "$patched_apk" "$root_apk_output"
-			pr "Built ${table} (root apk): '${root_apk_output}'"
 		fi
 		local base_template
 		base_template=$(mktemp -d -p "$TEMP_DIR")

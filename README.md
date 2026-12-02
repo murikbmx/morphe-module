@@ -33,7 +33,7 @@ Get the [latest release](../../releases).
 Non-root APKs: install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) first, then `youtube-dualvot-v*-non-root.apk`
 and/or `googlephotos-devanced-v*.apk` from the release (`gboard-wu-v*.apk` and `proton-vpn-hxreborn-v*.apk` don't need MicroG). They install next to the original apps (different package names), no root needed.
 
-Root APK: `youtube-dualvot-v*-root.apk` is the same apk the module mounts: original package name
+Root APK: `youtube-dualvot-v*-root.apk` is a full apk patched like the module (native libs inside): original package name
 (`com.google.android.youtube`), no MicroG and no stream spoofing. It needs root to replace the original YouTube.
 
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube from the Play Store.

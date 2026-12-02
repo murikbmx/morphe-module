@@ -24,7 +24,7 @@ version = "auto" # newest version supported by the patches, downloaded exactly
 module-prop-name = "youtube-dualvot"
 included-patches = "'Voice over translation' 'Yandex voice-over translation'"
 module-excluded-patches = "'Spoof video streams'" # not needed with root: the module uses the real Google services
-root-apk = true # also publish the module's apk on its own: youtube-dualvot-v<ver>-<arch>-<patches>-root.apk (original package name, no MicroG, no stream spoofing); the MicroG apk becomes ...-non-root.apk
+root-apk = true # also build a full apk patched like the module (native libs inside): youtube-dualvot-v<ver>-<arch>-<patches>-root.apk (original package name, no MicroG, no stream spoofing); the MicroG apk becomes ...-non-root.apk
 # Default values of Morphe settings baked into the APK and the module (can still be changed in Morphe settings).
 # key=value, separated by spaces/new lines. The build of this app fails if a key is not found in the patches.
 #   morphe_header_logo                 Header logo: DEFAULT, REGULAR, PREMIUM, MORPHE
