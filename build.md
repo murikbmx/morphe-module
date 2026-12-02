@@ -18,93 +18,99 @@ Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube
 Patches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)  
 Builder: [morphe-module](https://github.com/murikbmx/morphe-module), based on [revanced-magisk-module](https://github.com/j-hc/revanced-magisk-module)
   
-Patches: hxreborn/morphe-patches/patches-1.93.0.mpp  
-[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.93.0)
+Patches: hxreborn/morphe-patches/patches-1.95.0.mpp  
+[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.95.0)
 
-<details><summary>Patches release notes (v1.93.0)</summary>
+<details><summary>Patches release notes (v1.95.0)</summary>
 
-## [1.93.0](https://github.com/hxreborn/morphe-patches/compare/v1.92.0...v1.93.0) (2026-11-30)
+## [1.95.0](https://github.com/hxreborn/morphe-patches/compare/v1.94.0...v1.95.0) (2026-12-02)
 
 ### Bug Fixes
 
-* **MovieBox - Unlock premium:** play titles streamed as HLS ([8bdb9c4](https://github.com/hxreborn/morphe-patches/commit/8bdb9c407c3c3cfdda4ec8fec2751268d48250c7))
-* **MovieBox - Unlock premium:** stop slow streaming on Indian networks ([e13f474](https://github.com/hxreborn/morphe-patches/commit/e13f474a1d104ef95139f39d577cb3fbf3a0d9d9))
-* **Pleco - Unlock add-ons:** find the purchase check on 3.2.102 ([6d8b65a](https://github.com/hxreborn/morphe-patches/commit/6d8b65a4b23758cd1160282dd1efe6ff41d843cd))
-* **TradingView - Unlock chart features:** allow intraday bar replay ([3ec3b8e](https://github.com/hxreborn/morphe-patches/commit/3ec3b8ea0e6f5c617f2a145b890f70159260e0b1)), closes [#1124](https://github.com/hxreborn/morphe-patches/issues/1124)
+* **AliExpress - Patches menu:** skip restart prompt after empty reset ([332c2b2](https://github.com/hxreborn/morphe-patches/commit/332c2b2b6eb927faf7c4fef42ba1bd6238975ccb))
+* **Duolingo - Patches menu:** skip restart prompt after empty reset ([372c90e](https://github.com/hxreborn/morphe-patches/commit/372c90ef922f816c893bc7858822cc9d9ba50fa4))
+* **Liftoff - Patches menu:** place the entry inside the Resources card ([6568a72](https://github.com/hxreborn/morphe-patches/commit/6568a72cc2ed3ce68df87a2e0b46205338711148))
+* **Liftoff - Patches menu:** skip restart prompt after empty reset ([26c6b78](https://github.com/hxreborn/morphe-patches/commit/26c6b785d90ba172b89fe7b24e069f3a6aa6edd8))
+* **MovieBox - Unlock premium:** stop signing users out ([ad35b4b](https://github.com/hxreborn/morphe-patches/commit/ad35b4b8f87a368bbdef82b30be15d43b9e6745f)), closes [#1271](https://github.com/hxreborn/morphe-patches/issues/1271)
+* **Network Analyzer:** confirm Tool Options reset before clearing it ([fc3660f](https://github.com/hxreborn/morphe-patches/commit/fc3660f1d67a88e82017115e7dd3aa8fd361d669))
+* **Outlook - Patches menu:** skip restart prompt after empty reset ([2081a45](https://github.com/hxreborn/morphe-patches/commit/2081a4503e0e23d8db1f6a68ef9a177a189f441c))
+* **Pepper - Disable analytics:** apply on older app versions ([b891812](https://github.com/hxreborn/morphe-patches/commit/b8918122ee3076a564ea8fc621e3ea2c5d5e81d2))
+* **Pepper - Disable browsing history:** keep working across app updates ([1a19e92](https://github.com/hxreborn/morphe-patches/commit/1a19e92e7b836f3be98507a6db82a9fffa748bb8))
+* **Pepper - Floating navigation bar:** say blur needs Android 12 ([54194ed](https://github.com/hxreborn/morphe-patches/commit/54194ed51715288bf36569951640cc431cda3bf9))
+* **Photo Editor Pro - Patches menu:** align log page and choice dialogs ([51c74a0](https://github.com/hxreborn/morphe-patches/commit/51c74a0f26f93cc938285b35abec5e68e98cd5de))
+* **Proton - Floating navigation bar:** pass side taps to the page ([65ee00d](https://github.com/hxreborn/morphe-patches/commit/65ee00d623ee83a57ef5e08d35e1c6d0c4d37cf3))
+* **Proton - Floating navigation bar:** say blur needs Android 12 ([5f2bf98](https://github.com/hxreborn/morphe-patches/commit/5f2bf982a393d10e82cf8f62b9695e97ac1f9b49))
+* **Proton - Floating navigation bar:** unclip the glass shadow ([42e87a4](https://github.com/hxreborn/morphe-patches/commit/42e87a489afaaf33ebbfab710f589e84d806a3d3))
+* **Proton - Patches menu:** color dialog Cancel with the accent ([be7f501](https://github.com/hxreborn/morphe-patches/commit/be7f50125660914b6b9489a00e2232398fb89fcb))
+* **Proton - Patches menu:** fade the scroll edges ([389bfd6](https://github.com/hxreborn/morphe-patches/commit/389bfd68d6cf54b197c19946e6cf8627f44e551d))
+* **Proton - Patches menu:** skip restart prompt after empty reset ([eb5570e](https://github.com/hxreborn/morphe-patches/commit/eb5570e7307c15be2d22bafb6c6beea2bc8d36eb))
+* **Proton Authenticator - AMOLED dark theme:** dim cards and dialogs ([40617db](https://github.com/hxreborn/morphe-patches/commit/40617db14dc06f0a955c7bd46dc853dce8c80672)), closes [#1278](https://github.com/hxreborn/morphe-patches/issues/1278)
+* **Proton Lumo - Fix input spacing:** remove black bar with large fonts ([31dad97](https://github.com/hxreborn/morphe-patches/commit/31dad979f0b9762b67bab6e1c70a0d475a70f899)), closes [#1112](https://github.com/hxreborn/morphe-patches/issues/1112)
+* **Proton Lumo - Fix input spacing:** remove the remaining black bar ([d9b2410](https://github.com/hxreborn/morphe-patches/commit/d9b24107d99573593e8faaad2860ff769e5c3af1)), closes [#1112](https://github.com/hxreborn/morphe-patches/issues/1112)
+* **Proton Pass - Floating navigation bar:** clear the inset, slide out ([0200d50](https://github.com/hxreborn/morphe-patches/commit/0200d5006700c541585eab0400762173f73a7571)), closes [#1232](https://github.com/hxreborn/morphe-patches/issues/1232)
+* **Proton VPN - Unlock NetShield:** show blocked ad and tracker counts ([f020633](https://github.com/hxreborn/morphe-patches/commit/f020633a29162f9bf481dfdcfe0510c334bf29f6)), closes [#1285](https://github.com/hxreborn/morphe-patches/issues/1285)
+* **Shared - Floating navigation bar:** blur the bar on Android 12 and 13 ([7d24e34](https://github.com/hxreborn/morphe-patches/commit/7d24e34682c6f4a11897023f7e077f062f123c90)), closes [#1283](https://github.com/hxreborn/morphe-patches/issues/1283)
+* **Shared - Patches menu:** cap dialog width, drop content min height ([277ba7b](https://github.com/hxreborn/morphe-patches/commit/277ba7be83d312b3e88154436aa3f22ccd3bb524))
+* **Shared - Patches menu:** skip the restart prompt after an empty reset ([15257e2](https://github.com/hxreborn/morphe-patches/commit/15257e225d30128424754446409c074d9942e5e6))
+* **Shared - Patches menu:** tint choice dialog radios with the accent ([59277f0](https://github.com/hxreborn/morphe-patches/commit/59277f0586a49b99968faec4aa3fbd84b7b73b7c))
+* **Showly - Floating navigation bar:** say blur needs Android 12 ([955c892](https://github.com/hxreborn/morphe-patches/commit/955c8920768fa6770641240abffd8bd5120f5f7d))
+* **TeraBox - Patches menu:** skip restart prompt after empty reset ([88022e3](https://github.com/hxreborn/morphe-patches/commit/88022e3e609e4fa5c506f2139eb8447dbc383e70))
+* **TeraBox - Patches menu:** tint choice dialog radios with the accent ([3841ab7](https://github.com/hxreborn/morphe-patches/commit/3841ab79eec9c76654aa6bc2a0744e1e1a1cac9e))
+* **TradingView - Floating navigation bar:** say blur needs Android 12 ([e1ca07c](https://github.com/hxreborn/morphe-patches/commit/e1ca07cdf8ea882deb9761d589a391a24fcef349))
+* **TradingView - Patches menu:** center switches on multi-line rows ([7364f94](https://github.com/hxreborn/morphe-patches/commit/7364f94d7df793ce7bd06159db2c6351c8fa5d83))
+* **TradingView - Patches menu:** skip restart prompt after empty reset ([e7cdb7d](https://github.com/hxreborn/morphe-patches/commit/e7cdb7d616ecf4f3a8e3f4d1ff04180bf81423c5))
 
 ### New Features
 
-* **Network Manager - Remove ads:** drop banner and full-screen ads ([0d62143](https://github.com/hxreborn/morphe-patches/commit/0d6214316f9f00c35ae475c67c9dbb3217b604ee))
-* **Network Manager - Unlock premium:** open premium tools and backup ([1ca6d42](https://github.com/hxreborn/morphe-patches/commit/1ca6d42c6981cc202f18d8b94a3aca304df6ad76))
-* **Oto Music - Unlock premium:** enable Oto Music+ features ([aab2743](https://github.com/hxreborn/morphe-patches/commit/aab27437ea2eaf72bb1e28e400e0c71aac995116))
-* **Proton Mail - Per-account notifications:** silence chosen accounts ([06a7dd4](https://github.com/hxreborn/morphe-patches/commit/06a7dd4301b60d7bf550b9eb3bb1754564a2c9e1)), closes [#1236](https://github.com/hxreborn/morphe-patches/issues/1236)
-* **Viber - Keep deleted messages:** keep messages the sender deleted ([2590ad8](https://github.com/hxreborn/morphe-patches/commit/2590ad8afd385c441828dc46b4049f39a1d184e7)), closes [#1242](https://github.com/hxreborn/morphe-patches/issues/1242)
-
-### Updated App Support
-
-* **Etsy:** add support for `8.4.0` ([f50ae0c](https://github.com/hxreborn/morphe-patches/commit/f50ae0c8238282eecaabfaebb68c3621050bb1df))
-* **Filmish:** add support for `1.2.1` ([e6f618c](https://github.com/hxreborn/morphe-patches/commit/e6f618caf395b670281e7ed887ae220cc17a7858))
-* **iVoox:** add support for `2.4060` ([e797ca1](https://github.com/hxreborn/morphe-patches/commit/e797ca1bb637d7dc6102eaf22f93080f05b974ac))
-* **Jujo:** add support for `1.3.0` ([6bb2550](https://github.com/hxreborn/morphe-patches/commit/6bb255004d7653444e21f151b95513cbe854fcf5))
-* **Jvdroid:** add support for `2.9` ([5f69c74](https://github.com/hxreborn/morphe-patches/commit/5f69c74bd84abbc4dad2a80980649c5d58bad170))
-* **MangaTime:** add support for `1.26.4` ([4051310](https://github.com/hxreborn/morphe-patches/commit/40513102470ee3bdab3f6feeec41dc2b5fe83a7a))
-* **MovieBox:** add support for `4.0.04.1127.03` ([d6735fc](https://github.com/hxreborn/morphe-patches/commit/d6735fc4916d55a68e19cef793611b7f96f60713)), closes [#901](https://github.com/hxreborn/morphe-patches/issues/901)
-* **Period Tracker and Calendar:** add support for `13.7.0` ([de01aa5](https://github.com/hxreborn/morphe-patches/commit/de01aa57ca47a4c58be4049668e9058032258587))
-* **Pleco:** add support for `3.2.102` ([c1e4f54](https://github.com/hxreborn/morphe-patches/commit/c1e4f548bea7335d00645f31e554969621e36a2e))
-* **Podcast Republic:** add support for `26.11.28R` ([32039fd](https://github.com/hxreborn/morphe-patches/commit/32039fdf6f62e4f429c5df811feb2f11ccb6f2a2))
-* **Pydroid 3:** add support for `8.72_arm64` ([21f1328](https://github.com/hxreborn/morphe-patches/commit/21f1328db07c376e2d69dce1d21aa34eedf14a48))
-* **Quranify:** add support for `2.4.1` ([d8166e8](https://github.com/hxreborn/morphe-patches/commit/d8166e8804643b756c8d2b0649fcd7c374e29416))
-* **RateGlance:** add support for `1.19.3` ([9d67b3d](https://github.com/hxreborn/morphe-patches/commit/9d67b3d9ab0975ce48caa55331df07d375a24179))
-* **Rubber Bands:** add support for `3.22` ([37cfe3b](https://github.com/hxreborn/morphe-patches/commit/37cfe3bb679149718007e6581996777ee12727c8))
-* **SHTTPS Marketless:** add support for `3.5.0` ([f9f2235](https://github.com/hxreborn/morphe-patches/commit/f9f22353af188f16a3d762439ea6688edf2f94b4))
-* **TeraBox:** add support for `4.30.0` ([b8b582f](https://github.com/hxreborn/morphe-patches/commit/b8b582fe40579e93797347426872a3cb9e191ebc))
-* **TradingView:** add support for `1.20.87.2.1002610` ([48900fb](https://github.com/hxreborn/morphe-patches/commit/48900fb071e54c2ea55b2eaa35df19c4f63e793f))
-* **VoCat - My Own Vocabulary:** add support for `5.2.2` ([041d17e](https://github.com/hxreborn/morphe-patches/commit/041d17ef4f6e64232d00bd516588d2cbd1df12c7))
+* **Liftoff - Patches menu:** add row icons and grouped rows ([2d448cc](https://github.com/hxreborn/morphe-patches/commit/2d448cca4f2044a72a0205bd47cde7b7dbe066c9))
+* **Notein - Remove Google Play services prompt:** allow use without GMS ([1629e17](https://github.com/hxreborn/morphe-patches/commit/1629e17849cf3bbbf0a3aff4cf351a824bddca1c))
+* **Proton Pass - Floating navigation bar:** follow hide on scroll ([46156e9](https://github.com/hxreborn/morphe-patches/commit/46156e923c6c9ca6da752023205c5a7b99945049))
+* **Showly - Floating navigation bar:** add a glass search bar option ([df5737f](https://github.com/hxreborn/morphe-patches/commit/df5737f743b747d3db6c6cc4f200ba6fb0ab37f7)), closes [#1279](https://github.com/hxreborn/morphe-patches/issues/1279)
+* **TeraBox - Hide navigation buttons:** hide Home, Tera AI or Discover ([bf562fe](https://github.com/hxreborn/morphe-patches/commit/bf562fe2edea08914247a583b52f87a6fd2a25c3)), closes [#1282](https://github.com/hxreborn/morphe-patches/issues/1282)
+* **TeraBox - Patches menu:** restyle rows and add icons to every row ([38c6fcf](https://github.com/hxreborn/morphe-patches/commit/38c6fcfd10057ae305668e9b6a56cb116784df7a))
+* **TeraBox - Start page:** open on Files instead of Home ([444b772](https://github.com/hxreborn/morphe-patches/commit/444b772e300bcbbf259d3b63bd346a2798c56239))
+* **Viber - Patches menu:** add row icons and Material 3 row groups ([b76b791](https://github.com/hxreborn/morphe-patches/commit/b76b7917032ef51a6274c9f883022f610d3d9646))
 
 </details>
 
-Patches: jasonwu1994/Gboard-patches/patches-4.5.0.mpp  
-[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v4.5.0)
+Patches: jasonwu1994/Gboard-patches/patches-4.6.0.mpp  
+[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v4.6.0)
 
-<details><summary>Patches release notes (v4.5.0)</summary>
+<details><summary>Patches release notes (v4.6.0)</summary>
 
 ### ✨ New Features
 
-* **Gboard:** **Web Clipboard**: add bidirectional image and screenshot sync. Copy an image or take a screenshot on your phone to see it in the web portal right away, or upload, paste, or drag-and-drop one or multiple images from your browser directly into your phone's clipboard and Gboard clipboard history.
-* **Gboard:** **Web Clipboard**: upgrade the image viewer and workspace UI with a fullscreen lightbox featuring fixed full-height left/right navigation edges, a bottom thumbnail filmstrip for quick switching, top-right copy/download/close actions, compact upload previews, a checkerboard backdrop for transparent images, and refined empty states and same-day timestamps.
-* **Gboard:** add 11 more languages to the `Patches` settings page: Simplified Chinese, Japanese, Korean, Spanish, Brazilian Portuguese, Russian, German, French, Vietnamese, Indonesian, and Turkish. When **Language** is set to **System default**, the settings page follows your system language if it is supported; you can also pick any of the 13 bundled languages manually. Any text that is not translated yet is shown in English.
-* **Gboard:** add 9 more buttons to the `Toolbar Editing Buttons` patch: Forward Delete, Paste as plain text, Home, End, Tab, and the Left, Right, Up, and Down arrow keys.
-* **Gboard:** toolbar button labels for `Toolbar Editing Buttons`, `Floating Web Search`, and `Incognito Mode Toggle` now follow the **Language** setting on the `Patches` settings page instead of always showing English.
-* **Gboard:** **Clipboard Enhancements** adds an optional **Select All** button at the far left of the clipboard edit toolbar. Enable it under **Patches → Clipboard → General**, where the setting includes a description and preview. **Select All** includes pinned clips by default. Turn on **Exclude pinned clips** to select only unpinned clips, then use Gboard’s built-in **Delete** button to remove the selection.
-* **Gboard:** **Backup & Restore** can now export Gboard's own personal data to a ZIP file. You choose what to include: learned words, personal dictionary, blocked suggestions, emoji and GIF history, custom themes, pinned clipboard items, and Gboard settings.
-* **Gboard:** **Import Gboard data** restores the items you choose. Before importing, it lists everything that will be replaced. Afterwards, it shows the result for each item and offers **Restart Gboard**. Backups from a newer Gboard are rejected. Only pinned clipboard items are included, and Gboard may ask for contacts access after you restore settings.
+* **Gboard:** **Swipeable Custom Top Row** is renamed to `Snippets & Scripts`. The top-row left/right swipe is gone; instead, a new **Snippets & Scripts** button in the Gboard toolbar opens a more powerful floating panel that works on any keyboard.
+* **Gboard:** **Snippets & Scripts**: organize your actions into groups. The settings page now includes a searchable reference for all 32 built-in Host APIs and 14 example scripts.
+* **Gboard:** **Snippets & Scripts**: the QuickJS engine is upgraded to v0.18.0.
+* **Gboard:** **Snippets & Scripts**: new **Script persistent storage** Host API that keeps values saved across script runs and is shared by all your scripts.
+* **Gboard:** **Snippets & Scripts**: new **Auto-use all input when nothing is selected** option. JavaScript scripts can use the whole input field as input, so you no longer have to select text first.
+* **Gboard:** new **Second Toolbar Row** patch: adds an always-visible second row of Gboard toolbar buttons. Pick its buttons from Gboard's own toolbar buttons and place the row above or below the main toolbar. You can also add a **Second toolbar** button to the main toolbar to show or hide the row instantly without closing the keyboard.
+* **Gboard:** the language model page adds a searchable **About** list that explains what each of the 9 model families does. The dictionary language list and the backup and Flag diff views now support search, filters, and copying.
+* **Gboard:** update morphe-patcher to **v2.6.0**.
 
 ### 🐛 Bug Fixes
 
-* **Gboard:** **Web Clipboard**: fix cleared messages reappearing after reloading the page by clearing the phone-hosted latest clipboard snapshot along with the browser thread.
-* **Gboard:** **Web Clipboard**: fix message ordering when phone and computer clocks differ by ordering thread items using the browser's local receive time.
-* **Gboard:** **Web Clipboard**: fix top action button clipping in the image lightbox, corner border clipping on the drag-and-drop overlay, and potential history entry collisions when uploading multiple images at once.
-* **Gboard:** **Toolbar Editing Buttons**: redraw the Select All icon so it no longer looks identical to Gboard's built-in Resize button.
-* **Gboard:** **Frosted Glass**: fix an issue where invoking the keyboard could leave the background transparent without blur until you tap a key, by scheduling a single next-frame redraw after a new blur surface is created.
+* **Gboard:** **Advanced Voice Typing**: fix battery drain when **Rambler** is selected as the voice input.
+* **Gboard:** **Advanced Voice Typing**: fix Rambler voice typing stopping when the screen is rotated.
+* **Gboard:** **Advanced Voice Typing**: with **Standard** voice typing, Gboard now remembers the on-device recognizer check result instead of repeating it every time the keyboard opens, which reduces background work in **Speech Recognition & Synthesis**.
 
 ### ✨ 新功能
 
-* **Gboard:** **Web Clipboard**：新增雙向圖片與截圖同步。在手機複製圖片或截圖後會即時顯示在網頁端；在電腦網頁點選、貼上或拖曳單張／多張圖片，也會直接同步到手機系統剪貼簿與 Gboard 剪貼簿歷史中。
-* **Gboard:** **Web Clipboard**：優化圖片檢視與介面體驗，包含全新全螢幕圖片預覽燈箱（固定左右全高切換區域、底部所有圖片縮圖預覽列、右上角複製／下載／關閉按鈕）、精簡的待傳圖片列、透明圖片棋盤格底紋，以及更俐落的空狀態與同日時間戳顯示。
-* **Gboard:** `Patches` 設定頁新增 11 種語言：簡體中文、日文、韓文、西班牙文、巴西葡萄牙文、俄文、德文、法文、越南文、印尼文與土耳其文。「語言」設為「跟隨系統」時，若系統語言在支援範圍內，設定頁會自動切換；也可以手動選擇任一種內建語言（共 13 種）。尚未翻譯的文字會以英文顯示。
-* **Gboard:** `Toolbar Editing Buttons` Patch 新增 9 個按鈕：向前刪除、純文字貼上、行首、行尾、Tab，以及上、下、左、右方向鍵。
-* **Gboard:** `Toolbar Editing Buttons`、`Floating Web Search` 與 `Incognito Mode Toggle` 的工具列按鈕文字改為跟隨 `Patches` 設定頁的「語言」設定，不再固定顯示英文。
-* **Gboard:** **剪貼簿增強**新增「編輯時新增全選按鈕」，預設關閉。可在 **Patches → 剪貼簿 → 一般**查看說明、預覽並開啟。啟用後，「全選」會出現在編輯工具列最左側，預設包含釘選項目。開啟「排除釘選」後，全選只勾選未釘選項目，再按 Gboard 原生刪除鍵即可批次刪除。
-* **Gboard:** **備份與還原**新增 Gboard 個人化資料匯出，可以自選要存進 ZIP 檔的項目：記憶字詞、個人字典、封鎖的建議字詞、表情符號與 GIF 紀錄、自訂主題、已固定的剪貼簿項目和 Gboard 設定。
-* **Gboard:** 「匯入 Gboard 資料」可以自選要還原的項目。匯入前會列出所有會被覆蓋的內容，完成後逐項顯示結果，並提供「重新啟動 Gboard」。較新版本 Gboard 的備份無法匯入。剪貼簿只包含已固定的項目；還原 Gboard 設定後，Gboard 可能會要求聯絡人權限。
+* **Gboard:** **Swipeable Custom Top Row** 更名為 `Snippets & Scripts`，並取消第一排左右滑動。現在改從 Gboard 工具列新增的「Snippets & Scripts」按鈕開啟功能更強大的懸浮面板，任何鍵盤都能使用。
+* **Gboard:** **Snippets & Scripts**：動作可以分群組管理。設定頁新增可搜尋的 32 個內建 Host API 說明，另附 14 個腳本範例。
+* **Gboard:** **Snippets & Scripts**：QuickJS 引擎升級到 v0.18.0。
+* **Gboard:** **Snippets & Scripts**：新增「腳本持久化儲存」Host API，資料在每次執行之間都會保留，所有腳本也能共用。
+* **Gboard:** **Snippets & Scripts**：新增「未選取文字時自動使用全部輸入內容」選項。執行 JavaScript 腳本時，不必先選取文字就能把整個輸入欄當作輸入，大幅提升效率。
+* **Gboard:** 新增 **Second Toolbar Row** Patch：新增一排常駐的 Gboard 工具列按鈕。按鈕可以從 Gboard 自己的工具列按鈕中挑選，這一排可以放在主工具列上方或下方。也可以在主工具列加上「Second toolbar」按鈕，不必關閉鍵盤就能即時顯示或隱藏第二排。
+* **Gboard:** 語言模型頁面新增可搜尋的「關於」清單，說明 9 種模型各自的用途；字典語言清單，以及備份與 Flag 的差異檢視，也都加上了搜尋、篩選與複製功能。
+* **Gboard:** 將 morphe-patcher 更新至 **v2.6.0**。
 
 ### 🐛 修復
 
-* **Gboard:** **Web Clipboard**：修復清空對話後重新整理網頁時舊訊息會再次出現的問題，現在清空時會一併重置手機端快取的最新剪貼簿狀態。
-* **Gboard:** **Web Clipboard**：修復手機與電腦系統時間存在誤差時訊息排序錯亂的問題，改以電腦端實際收到訊息的時間排序。
-* **Gboard:** **Web Clipboard**：修復圖片預覽燈箱頂部按鈕裁切、拖曳上傳外框四角邊線被遮擋，以及連續上傳多張圖片時 Gboard 剪貼簿歷史項目可能互相覆蓋的問題。
-* **Gboard:** **Toolbar Editing Buttons**：重新繪製「全選」圖示，不再與 Gboard 內建的「調整大小」按鈕完全相同。
-* **Gboard:** **磨砂玻璃**：修復開啟鍵盤時背景可能只剩透明、沒有顯示模糊效果，必須按下任意按鍵後才恢復的問題；現在建立新的模糊表面後會自動補排一次下一幀重繪。
+* **Gboard:** **進階語音輸入**：修復選擇 **Rambler** 語音輸入時的耗電問題。
+* **Gboard:** **進階語音輸入**：修復旋轉螢幕時，Rambler 語音輸入會被中斷的問題。
+* **Gboard:** **進階語音輸入**：使用**標準**語音輸入時，改為沿用裝置端辨識器的檢查結果，不再每次開啟鍵盤都重新檢查，減少「語音辨識與合成」的背景耗電。
 
 </details>
 
@@ -149,5 +155,5 @@ detected by compilation should be reported in this repository.
 
 </details>  
 
-Без изменений, перенесено из релиза 31:  
+Без изменений, перенесено из релиза 41:  
 - proton-vpn-hxreborn-v5.21.9.0-arm64-v8a.apk  
