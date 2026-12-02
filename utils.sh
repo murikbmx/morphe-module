@@ -112,7 +112,8 @@ get_prebuilts() {
 
 		local url tag_name matches
 		if [ "$ver" = "latest" ]; then
-			file=$(grep -v '/[^/]*dev[^/]*$' <<<"$file" | head -1)
+			# several versions may be cached when an app pins one: take the newest
+			file=$(grep -v '/[^/]*dev[^/]*$' <<<"$file" | sort -V | tail -1)
 		else
 			file=$(grep "/[^/]*${ver#v}[^/]*\$" <<<"$file" | head -1)
 		fi
