@@ -13,7 +13,7 @@ Default Morphe settings for YouTube:
 
 Non-root APK requires [MicroG-RE 7.4.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.4.0)  
 MicroG-RE for arm64-v8a: [microg-7.4.0-icon-arm64-v8a.apk](https://github.com/MorpheApp/MicroG-RE/releases/download/7.4.0/microg-7.4.0-icon-arm64-v8a.apk)  
-Root APK (*-root.apk): original package name, no MicroG and no stream spoofing. Install it over the original app with root (e.g. via the module or by hand)  
+Root APK (*-root.apk): original package name, no MicroG and no stream spoofing. Full apk with native libs, install it in place of the original app with root  
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube module from Play Store  
 
 Patches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)  
@@ -156,5 +156,6 @@ detected by compilation should be reported in this repository.
 
 </details>  
 
-Без изменений, перенесено из релиза 44:  
+Без изменений, перенесено из релиза 45:  
 - gboard-wu-v18.5.4.993608717-release-arm64-v8a-4.6.0.apk  
+- youtube-dualvot-v21.30.216-arm64-v8a-2.4.0-dualvot.8.5.4.apk  
