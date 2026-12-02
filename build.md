@@ -156,6 +156,6 @@ detected by compilation should be reported in this repository.
 
 </details>  
 
-Без изменений, перенесено из релиза 45:  
+Без изменений, перенесено из релиза 46:  
 - gboard-wu-v18.5.4.993608717-release-arm64-v8a-4.6.0.apk  
 - youtube-dualvot-v21.30.216-arm64-v8a-2.4.0-dualvot.8.5.4.apk  
