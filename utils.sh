@@ -1091,7 +1091,10 @@ build_rv() {
 			fi
 		fi
 
-		local apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}-${patches_ver}.apk"
+		# with a root apk next to it, the non-root apk gets a '-non-root' suffix
+		local apk_sfx=""
+		if [ "${args[root_apk]}" = true ]; then apk_sfx="-non-root"; fi
+		local apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}-${patches_ver}${apk_sfx}.apk"
 		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
 			if ! patch_apk "$stock_apk" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
 				epr "Building '${table}' failed!"

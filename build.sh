@@ -201,7 +201,7 @@ wait
 _clean_tmp
 if [ -z "$(ls -A1 "${BUILD_DIR}")" ]; then abort "All builds failed."; fi
 
-if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*.apk' ! -name '*-root.apk')" ]; then
+if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*.apk' ! -name '*[0-9]-root.apk')" ]; then
 	# link the current MicroG-RE release for non-root APK users
 	MICROG_URL="https://github.com/MorpheApp/MicroG-RE/releases/latest" MICROG_TAG="" MICROG_APK=""
 	if MICROG_RESP=$(gh_req "https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest" -); then
@@ -212,7 +212,7 @@ if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*.apk' ! -name '*-root.apk')" ];
 	log "\nNon-root APK requires [MicroG-RE${MICROG_TAG:+ $MICROG_TAG}](${MICROG_URL})"
 	if [ -n "$MICROG_APK" ]; then log "MicroG-RE for arm64-v8a: [$(basename "$MICROG_APK")](${MICROG_APK})"; fi
 fi
-if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*-root.apk')" ]; then
+if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*[0-9]-root.apk')" ]; then
 	log "Root APK (*-root.apk): original package name, no MicroG and no stream spoofing. Install it over the original app with root (e.g. via the module or by hand)"
 fi
 log "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube module from Play Store"
