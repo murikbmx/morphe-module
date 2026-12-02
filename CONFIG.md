@@ -51,6 +51,10 @@ included-patches = "'Some Patch'"                          # whitespace seperate
 include-stock = "merged"                                   # 'merged', 'split' or 'disable'. default: merged
 exclusive-patches = false                                  # exclude all patches by default. default: false
 
+# also save the module's apk (original package name, no MicroG) as a separate <name>-root.apk.
+# needs build-mode 'both' or 'module'. default: false
+root-apk = false
+
 # enables in-app update check for `apk` build-mode. default: false
 enable-update-checks = true
 

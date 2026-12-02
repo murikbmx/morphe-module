@@ -1108,6 +1108,12 @@ build_rv() {
 			pr "Built ${table} (non-root): '${apk_output}'"
 			continue
 		fi
+		# the module's apk (original package name, no MicroG) also as a standalone apk for root users
+		if [ "${args[root_apk]}" = true ]; then
+			local root_apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}-${patches_ver}-root.apk"
+			cp -f "$patched_apk" "$root_apk_output"
+			pr "Built ${table} (root apk): '${root_apk_output}'"
+		fi
 		local base_template
 		base_template=$(mktemp -d -p "$TEMP_DIR")
 		cp -a $MODULE_TEMPLATE_DIR/. "$base_template"

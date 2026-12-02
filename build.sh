@@ -120,6 +120,10 @@ for table_name in $(toml_get_table_names); do
 			abort "ERROR: build-mode '${app_args[build_mode]}' is not a valid option for '${table_name}': only 'both', 'apk' or 'module' is allowed"
 		fi
 	} || app_args[build_mode]=apk
+	app_args[root_apk]=$(toml_get "$t" root-apk) && vtf "${app_args[root_apk]}" "root-apk" || app_args[root_apk]=false
+	if [ "${app_args[root_apk]}" = true ] && [ "${app_args[build_mode]}" = apk ]; then
+		abort "ERROR: root-apk needs build-mode 'both' or 'module' for '${table_name}'"
+	fi
 	app_args[include_stock]=$(toml_get "$t" include-stock) && {
 		if ! isoneof "${app_args[include_stock]}" disable merged split; then
 			abort "ERROR: include-stock '${app_args[include_stock]}' is not a valid option for '${table_name}': only 'disable', 'merged' or 'split' is allowed"
@@ -197,7 +201,7 @@ wait
 _clean_tmp
 if [ -z "$(ls -A1 "${BUILD_DIR}")" ]; then abort "All builds failed."; fi
 
-if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*.apk')" ]; then
+if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*.apk' ! -name '*-root.apk')" ]; then
 	# link the current MicroG-RE release for non-root APK users
 	MICROG_URL="https://github.com/MorpheApp/MicroG-RE/releases/latest" MICROG_TAG="" MICROG_APK=""
 	if MICROG_RESP=$(gh_req "https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest" -); then
@@ -207,6 +211,9 @@ if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*.apk')" ]; then
 	fi
 	log "\nNon-root APK requires [MicroG-RE${MICROG_TAG:+ $MICROG_TAG}](${MICROG_URL})"
 	if [ -n "$MICROG_APK" ]; then log "MicroG-RE for arm64-v8a: [$(basename "$MICROG_APK")](${MICROG_APK})"; fi
+fi
+if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*-root.apk')" ]; then
+	log "Root APK (*-root.apk): original package name, no MicroG and no stream spoofing. Install it over the original app with root (e.g. via the module or by hand)"
 fi
 log "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube module from Play Store"
 log "\nPatches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)"

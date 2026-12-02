@@ -201,7 +201,7 @@ jobs:
       - name: Carry over unchanged apps
         run: |
           shopt -s nullglob
-          key() { sed -E 's/-v[0-9].*$//' <<<"$1"; }
+          key() { sed -E 's/-v[0-9].*-root\.apk$/-root/; s/-v[0-9].*$//' <<<"$1"; }
           if [ "$RELEASE_KIND" = --prerelease ]; then SEL='select(.isPrerelease)'; else SEL='select(.isPrerelease | not)'; fi
           PREV=$(gh release list -L 400 --json tagName,isPrerelease,createdAt |
             jq -r "map($SEL | select(.tagName | test(\"^[0-9]+\$\"))) | sort_by(.createdAt) | reverse | .[0].tagName // empty")
@@ -210,7 +210,7 @@ jobs:
           for F in out/build/*; do HAVE[$(key "${F##*/}")]=1; done
           CARRIED=()
           for N in $(gh release view "$PREV" --json assets -q '.assets[].name'); do
-            K=$(key "$N"); BASE=${K%-module}
+            K=$(key "$N"); BASE=${K%-module}; BASE=${BASE%-root}
             if [ -n "${HAVE[$K]-}" ] || ! grep -qxF "$BASE" out/prefixes.txt; then continue; fi
             gh release download "$PREV" -p "$N" -D out/build --clobber
             CARRIED+=("$N")
