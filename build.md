@@ -1,4 +1,5 @@
 Gboard: 18.5.4.993608717-release-arm64-v8a  
+⚠️ **Gboard не собран:** ошибка при патчинге (apk). Подробности в логе сборки.  
 GooglePhotos: 7.92.0.977185651  
 ProtonVPN: 5.22.3.0  
 YouTube: 21.30.216  
@@ -12,6 +13,7 @@ Default Morphe settings for YouTube:
 
 Non-root APK requires [MicroG-RE 7.4.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.4.0)  
 MicroG-RE for arm64-v8a: [microg-7.4.0-icon-arm64-v8a.apk](https://github.com/MorpheApp/MicroG-RE/releases/download/7.4.0/microg-7.4.0-icon-arm64-v8a.apk)  
+Root APK (*-root.apk): original package name, no MicroG and no stream spoofing. Install it over the original app with root (e.g. via the module or by hand)  
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube module from Play Store  
 
 Patches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)  
@@ -113,7 +115,7 @@ Patches: jasonwu1994/Gboard-patches/patches-4.6.0.mpp
 
 </details>
 
-CLI: MorpheApp/morphe-cli/morphe-desktop-2.5.0-all.jar  
+CLI: MorpheApp/morphe-cli/morphe-desktop-2.6.0-all.jar  
 Patches: RookieEnough/De-Vanced/patches-1.6.6.mpp  
 [Changelog](https://github.com/RookieEnough/De-Vanced/releases/tag/v1.6.6)
 
@@ -153,3 +155,6 @@ This release was produced automatically. Runtime regressions that cannot be
 detected by compilation should be reported in this repository.
 
 </details>  
+
+Без изменений, перенесено из релиза 44:  
+- gboard-wu-v18.5.4.993608717-release-arm64-v8a-4.6.0.apk  
