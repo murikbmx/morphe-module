@@ -1031,11 +1031,7 @@ build_rv() {
 	for build_mode in "${build_mode_arr[@]}"; do
 		patcher_args=("${p_patcher_args[@]}")
 		pr "Building '${table}' in '$build_mode' mode"
-		if [ -n "$microg_patch" ] || [ -n "${args[module_excluded_patches]}${args[apk_excluded_patches]}" ] || [ "${args[root_apk]}" = true ]; then
-			patched_apk="${TEMP_DIR}/${app_name_l}-${rv_brand_f}-${ver_arch}-${build_mode}.apk"
-		else
-			patched_apk="${TEMP_DIR}/${app_name_l}-${rv_brand_f}-${ver_arch}.apk"
-		fi
+		patched_apk="${TEMP_DIR}/${app_name_l}-${rv_brand_f}-${ver_arch}-${build_mode}.apk"
 
 		if [ "$build_mode" = "apk" ]; then
 			if [ -n "$microg_patch" ]; then
@@ -1103,6 +1099,9 @@ build_rv() {
 			if ! patch_apk "$stock_apk" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
 				epr "Building '${table}' failed!"
 				report_skip "$table" "ошибка при патчинге (${build_mode}). ${PATCH_FAIL_REASON:-Подробности в логе сборки.}"
+				# only the extra root apk failed: the module and the non-root apk are built,
+				# so the app still counts as built and the daily CI does not rebuild it every day
+				if [ "$build_mode" = root ]; then continue; fi
 				return 0
 			fi
 		fi

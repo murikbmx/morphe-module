@@ -57,6 +57,7 @@ build-mode = "both" # module for root (KernelSU/Magisk) + non-root APK (needs Mi
 arch = "arm64-v8a"
 version = "auto"
 module-prop-name = "googlephotos-devanced"
+root-apk = true # also build a full apk patched like the module (native libs inside): googlephotos-devanced-v<ver>-<arch>-<patches>-root.apk (original package name, no MicroG); the MicroG apk becomes ...-non-root.apk
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.photos"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/photos"
 

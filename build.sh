@@ -213,7 +213,7 @@ if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*.apk' ! -name '*[0-9]-root.apk'
 	if [ -n "$MICROG_APK" ]; then log "MicroG-RE for arm64-v8a: [$(basename "$MICROG_APK")](${MICROG_APK})"; fi
 fi
 if [ -n "$(find "$BUILD_DIR" -maxdepth 1 -name '*[0-9]-root.apk')" ]; then
-	log "Root APK (*-root.apk): original package name, no MicroG and no stream spoofing. Full apk with native libs, install it in place of the original app with root"
+	log "Root APK (*-root.apk): original package name, no MicroG (YouTube: no stream spoofing). Full apk with native libs, install it in place of the original app with root"
 fi
 log "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube module from Play Store"
 log "\nPatches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)"

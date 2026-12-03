@@ -31,10 +31,11 @@ Get the [latest release](../../releases).
   - action button in the root manager to enable/disable mounting
 
 Non-root APKs: install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) first, then `youtube-dualvot-v*-non-root.apk`
-and/or `googlephotos-devanced-v*.apk` from the release (`gboard-wu-v*.apk` and `proton-vpn-hxreborn-v*.apk` don't need MicroG). They install next to the original apps (different package names), no root needed.
+and/or `googlephotos-devanced-v*-non-root.apk` from the release (`gboard-wu-v*.apk` and `proton-vpn-hxreborn-v*.apk` don't need MicroG). They install next to the original apps (different package names), no root needed.
 
-Root APK: `youtube-dualvot-v*-root.apk` is a full apk patched like the module (native libs inside): original package name
-(`com.google.android.youtube`), no MicroG and no stream spoofing. It needs root to replace the original YouTube.
+Root APKs: `youtube-dualvot-v*-root.apk` and `googlephotos-devanced-v*-root.apk` are full apks patched like the modules
+(native libs inside): original package names (`com.google.android.youtube`, `com.google.android.apps.photos`), no MicroG
+(YouTube: also no stream spoofing). They need root to replace the original apps.
 
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube from the Play Store.
 If you see "Reflash needed" after reboots, try [rvmm-zygisk-mount](https://github.com/j-hc/rvmm-zygisk-mount).
@@ -92,5 +93,5 @@ Patches by [sashade8-ship-it/dual-vot-patches](https://github.com/sashade8-ship-
 
 ## Updates for non-root APKs
 Use [Obtainium](https://github.com/ImranR98/Obtainium): add this repository and set "Filter APKs by regular expression"
-per app: `youtube-dualvot-v.*-non-root\.apk` (root apk: `youtube-dualvot-v.*[0-9]-root\.apk`), `googlephotos-devanced-v.*\.apk`, `gboard-wu-v.*\.apk`, `proton-vpn-hxreborn-v.*\.apk`.
+per app: `youtube-dualvot-v.*-non-root\.apk` (root apk: `youtube-dualvot-v.*[0-9]-root\.apk`), `googlephotos-devanced-v.*-non-root\.apk` (root apk: `googlephotos-devanced-v.*[0-9]-root\.apk`), `gboard-wu-v.*\.apk`, `proton-vpn-hxreborn-v.*\.apk`.
 Every release contains all apps, so let Obtainium take the version from the APK, not from the release tag.
