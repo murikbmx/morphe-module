@@ -1,6 +1,6 @@
 {
   "version": "v21.30.216 (patches 2.4.0-dualvot.8.5.4)",
-  "versionCode": 46,
-  "zipUrl": "https://github.com/murikbmx/morphe-module/releases/download/49/youtube-dualvot-module-v21.30.216-arm64-v8a-2.4.0-dualvot.8.5.4.zip",
+  "versionCode": 50,
+  "zipUrl": "https://github.com/murikbmx/morphe-module/releases/download/50/youtube-dualvot-module-v21.30.216-arm64-v8a-2.4.0-dualvot.8.5.4.zip",
   "changelog": "https://raw.githubusercontent.com/murikbmx/morphe-module/update/build.md"
 }
