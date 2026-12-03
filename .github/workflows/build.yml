@@ -149,6 +149,12 @@ jobs:
           if [ ${#APKS[@]} -eq 0 ]; then echo "no apks"; exit 0; fi
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEYSTORE_ALIAS" ]; then
             echo "::warning::KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEYSTORE_ALIAS secrets are not set. APKs stay signed with the PUBLIC key from the repo. Run scripts/make-keystore.sh and add the secrets."
+            # a root apk only works with the own key (the ROM gives the Google identity to that key only): don't publish it
+            for A in out/build/*[0-9]-root.apk; do
+              echo "::error::Not publishing ${A##*/}: it is not signed with the own release key"
+              rm -f "$A"
+              printf '\n⚠️ **%s не опубликован:** нет ключа подписи в секретах репозитория, без него root-APK не работает.  \n' "${A##*/}" >>out/build.md
+            done
             exit 0
           fi
           K="$RUNNER_TEMP/keys"; mkdir -p "$K"

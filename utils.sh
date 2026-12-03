@@ -87,15 +87,21 @@ get_prebuilts() {
 		dir=${TEMP_DIR}/${dir,,}-rv
 		[ -d "$dir" ] || mkdir "$dir"
 
-		local rv_rel="https://api.github.com/repos/${src}/releases" name_ver
+		local rv_rel="https://api.github.com/repos/${src}/releases" name_ver resp="" tag_name=""
 		if [ "$ver" = "dev" ]; then
-			local resp
 			resp=$(gh_req "$rv_rel" -) || return 1
 			ver=$(jq -e -r '.[] | .tag_name' <<<"$resp" | get_highest_ver) || return 1
+			resp=""
 		fi
 		if [ "$ver" = "latest" ]; then
 			rv_rel+="/latest"
-			name_ver="*"
+			# ask which release is the newest, so an old cached file is not reused; offline: the newest cached one
+			if resp=$(gh_req "$rv_rel" -) && tag_name=$(jq -e -r '.tag_name' <<<"$resp"); then
+				name_ver=$tag_name
+			else
+				resp="" tag_name=""
+				name_ver="*"
+			fi
 		else
 			rv_rel+="/tags/${ver}"
 			name_ver="$ver"
@@ -110,16 +116,16 @@ get_prebuilts() {
 			local grab_cl="true"
 		else abort unreachable; fi
 
-		local url tag_name matches
-		if [ "$ver" = "latest" ]; then
+		local url matches
+		if [ "$name_ver" = "*" ]; then
 			# several versions may be cached when an app pins one: take the newest
 			file=$(grep -v '/[^/]*dev[^/]*$' <<<"$file" | sort -V | tail -1)
 		else
-			file=$(grep "/[^/]*${ver#v}[^/]*\$" <<<"$file" | head -1)
+			file=$(grep "/[^/]*${name_ver#v}[^/]*\$" <<<"$file" | head -1)
 		fi
 		if [ -z "$file" ]; then
-			local resp asset name
-			resp=$(gh_req "$rv_rel" -) || return 1
+			local asset name
+			if [ -z "$resp" ]; then resp=$(gh_req "$rv_rel" -) || return 1; fi
 			tag_name=$(jq -r '.tag_name' <<<"$resp") || return 1
 			matches=$(jq -e '.assets | map(select(.name | (endswith("asc") or endswith("json")) | not))' <<<"$resp") || return 1
 			if [ "$(jq 'length' <<<"$matches")" -gt 1 ]; then
@@ -968,11 +974,21 @@ build_rv() {
 	local sig_op
 	if [ -f "${stock_apk}.apkm" ]; then
 		rm -rf "${stock_apk}-zip" || :
-		unzip -j "${stock_apk}.apkm" -d "${stock_apk}-zip" >/dev/null
-		local a="${stock_apk}-zip/base.apk"
-		if ! sig_op=$(check_sig "$a" "$pkg_name" 2>&1); then
-			epr "Not building $table, apk signature mismatch '$a': $sig_op"
-			report_skip "$table" "подпись скачанного оригинала ${version} не совпадает с подписью Google. Файл подозрительный, его не используем."
+		unzip -j "${stock_apk}.apkm" '*.apk' -d "${stock_apk}-zip" >/dev/null
+		# every split, not only base.apk: the splits carry the native libs that end up in the patched apks
+		local a
+		for a in "${stock_apk}-zip"/*.apk; do
+			if ! sig_op=$(check_sig "$a" "$pkg_name" 2>&1); then
+				epr "Not building $table, apk signature mismatch '$a': $sig_op"
+				report_skip "$table" "подпись скачанного оригинала ${version} (${a##*/}) не совпадает с подписью Google. Файл подозрительный, его не используем."
+				rm -rf "${stock_apk}-zip" || :
+				return 0
+			fi
+		done
+		if [ ! -f "${stock_apk}-zip/base.apk" ]; then
+			epr "Not building $table, no base.apk in '${stock_apk}.apkm'"
+			report_skip "$table" "в скачанном оригинале ${version} нет base.apk."
+			rm -rf "${stock_apk}-zip" || :
 			return 0
 		fi
 		rm -rf "${stock_apk}-zip" || :
@@ -1098,10 +1114,13 @@ build_rv() {
 		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
 			if ! patch_apk "$stock_apk" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
 				epr "Building '${table}' failed!"
-				report_skip "$table" "ошибка при патчинге (${build_mode}). ${PATCH_FAIL_REASON:-Подробности в логе сборки.}"
 				# only the extra root apk failed: the module and the non-root apk are built,
 				# so the app still counts as built and the daily CI does not rebuild it every day
-				if [ "$build_mode" = root ]; then continue; fi
+				if [ "$build_mode" = root ]; then
+					report_skip "$table (root-APK)" "ошибка при патчинге. Модуль и обычный APK собраны. ${PATCH_FAIL_REASON:-Подробности в логе сборки.}"
+					continue
+				fi
+				report_skip "$table" "ошибка при патчинге (${build_mode}). ${PATCH_FAIL_REASON:-Подробности в логе сборки.}"
 				return 0
 			fi
 		fi

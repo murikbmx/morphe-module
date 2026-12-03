@@ -35,6 +35,7 @@ DEF_PATCHES_SRC=$(toml_get "$main_config_t" patches-source) || DEF_PATCHES_SRC="
 DEF_CLI_SRC=$(toml_get "$main_config_t" cli-source) || DEF_CLI_SRC="MorpheApp/morphe-cli"
 DEF_RV_BRAND=$(toml_get "$main_config_t" rv-brand) || DEF_RV_BRAND="Morphe"
 mkdir -p "$TEMP_DIR" "$BUILD_DIR"
+_clean_tmp # leftovers of an interrupted run: a half-downloaded tmp.* file makes the download wait for it forever
 
 if [ "${2-}" = "--config-update" ]; then
 	config_update
