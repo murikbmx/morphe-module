@@ -125,6 +125,9 @@ for table_name in $(toml_get_table_names); do
 	if [ "${app_args[root_apk]}" = true ] && [ "${app_args[build_mode]}" = apk ]; then
 		abort "ERROR: root-apk needs build-mode 'both' or 'module' for '${table_name}'"
 	fi
+	# patches enabled only in the root apk (e.g. a higher version code against Play Store updates)
+	app_args[root_included_patches]=$(toml_get "$t" root-apk-included-patches) || app_args[root_included_patches]=""
+	if [ -n "${app_args[root_included_patches]}" ] && [[ ${app_args[root_included_patches]} != *'"'* ]]; then abort "patch names inside root-apk-included-patches must be quoted"; fi
 	app_args[include_stock]=$(toml_get "$t" include-stock) && {
 		if ! isoneof "${app_args[include_stock]}" disable merged split; then
 			abort "ERROR: include-stock '${app_args[include_stock]}' is not a valid option for '${table_name}': only 'disable', 'merged' or 'split' is allowed"

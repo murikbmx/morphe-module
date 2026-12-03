@@ -1062,6 +1062,9 @@ build_rv() {
 				patcher_args+=("-d \"${branding_patch}\"")
 			fi
 			if [ -n "${args[module_excluded_patches]}" ]; then patcher_args+=("$(join_args "${args[module_excluded_patches]}" -d)"); fi
+			if [ "$build_mode" = root ] && [ -n "${args[root_included_patches]}" ]; then
+				patcher_args+=("$(join_args "${args[root_included_patches]}" -e)")
+			fi
 		else
 			abort unreachable
 		fi

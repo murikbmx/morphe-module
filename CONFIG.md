@@ -55,6 +55,9 @@ exclusive-patches = false                                  # exclude all patches
 # the non-root apk then gets a '-non-root' suffix.
 # needs build-mode 'both' or 'module'. default: false
 root-apk = false
+# patches enabled only in the root apk, not in the module (e.g. 'Disable Play Store updates':
+# a higher version code breaks root mounting, but keeps the Play Store from updating a root apk). default: none
+root-apk-included-patches = "'Some Patch'"
 
 # enables in-app update check for `apk` build-mode. default: false
 enable-update-checks = true
