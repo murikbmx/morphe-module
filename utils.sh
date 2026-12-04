@@ -1114,6 +1114,15 @@ build_rv() {
 		if [ "${args[root_apk]}" = true ]; then apk_sfx="-non-root"; fi
 		if [ "$build_mode" = root ]; then apk_sfx="-root"; fi
 		local apk_output="${BUILD_DIR}/${app_name_l}-${rv_brand_f}-v${ver_arch}-${patches_ver}${apk_sfx}.apk"
+		# the extra bundle goes last: the CLI binds every -e/-d to the bundle given before it,
+		# so the patch selection is repeated for it (a name missing from a bundle is ignored)
+		if [ -n "${args[extra_ptjar]-}" ]; then
+			local a sel=()
+			for a in "${patcher_args[@]}"; do
+				if [[ $a == "-e "* || $a == "-d "* ]]; then sel+=("$a"); fi
+			done
+			patcher_args+=("-p '${args[extra_ptjar]}'" "${sel[@]}")
+		fi
 		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
 			if ! patch_apk "$stock_apk" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
 				epr "Building '${table}' failed!"

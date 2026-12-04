@@ -59,6 +59,13 @@ root-apk = false
 # a higher version code breaks root mounting, but keeps the Play Store from updating a root apk). default: none
 root-apk-included-patches = "'Some Patch'"
 
+# a second patches bundle passed to the CLI together with patches-source, e.g. the universal patches of
+# MorpheApp/morphe-patches ('Disable Play Store updates') for an app patched with another bundle.
+# its patches are applied only if enabled by default or named in included-patches / root-apk-included-patches.
+# both bundles must work with the same CLI version. names are matched in both bundles. default: none
+extra-patches-source = "MorpheApp/morphe-patches"
+extra-patches-version = "latest" # default: latest
+
 # enables in-app update check for `apk` build-mode. default: false
 enable-update-checks = true
 

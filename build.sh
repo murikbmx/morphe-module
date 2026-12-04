@@ -128,6 +128,19 @@ for table_name in $(toml_get_table_names); do
 	# patches enabled only in the root apk (e.g. a higher version code against Play Store updates)
 	app_args[root_included_patches]=$(toml_get "$t" root-apk-included-patches) || app_args[root_included_patches]=""
 	if [ -n "${app_args[root_included_patches]}" ] && [[ ${app_args[root_included_patches]} != *'"'* ]]; then abort "patch names inside root-apk-included-patches must be quoted"; fi
+	# a second patches bundle passed to the CLI next to the main one (e.g. universal patches from MorpheApp/morphe-patches).
+	# Its patches are applied only if they are enabled by default or named in the patch lists above
+	app_args[extra_ptjar]=""
+	if extra_src=$(toml_get "$t" extra-patches-source); then
+		extra_ver=$(toml_get "$t" extra-patches-version) || extra_ver=latest
+		if ! extra_pb="$(get_prebuilts "$cli_src" "$cli_ver" "$extra_src" "$extra_ver")"; then
+			epr "Could not get extra patches"
+			report_skip "$table_name" "не удалось скачать дополнительные патчи (${extra_src}, ${extra_ver})."
+			continue
+		fi
+		read -r extra_jar _ <<<"$extra_pb"
+		app_args[extra_ptjar]=$extra_jar
+	fi
 	app_args[include_stock]=$(toml_get "$t" include-stock) && {
 		if ! isoneof "${app_args[include_stock]}" disable merged split; then
 			abort "ERROR: include-stock '${app_args[include_stock]}' is not a valid option for '${table_name}': only 'disable', 'merged' or 'split' is allowed"
