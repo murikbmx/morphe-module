@@ -14,6 +14,11 @@ Magisk / KernelSU / APatch modules and non-root APKs (arm64-v8a) for:
   AMOLED theme. Same package name as the original app: uninstall the original first.
   Not on archive.org/APKPure, so upload the stock bundle the patches need to the `stock-apks` release as
   `ch.protonvpn.android-<version>-arm64-v8a.apkm` (e.g. `ch.protonvpn.android-5.21.9.0-arm64-v8a.apkm`).
+- **Poweramp Equalizer** (non-root APK only) patched with [**hxreborn/morphe-patches**](https://github.com/hxreborn/morphe-patches):
+  `Unlock premium` (premium features, no trial). Same package name as the original app: uninstall the original first.
+  The stock Play bundle (`build-NNNN-bundle-play`) comes from APKPure; if it is missing there, take it from the
+  [Poweramp forum](https://forum.powerampapp.com/files/category/5-poweramp-equalizer/) and upload it to `stock-apks` as
+  `com.maxmpz.equalizer-<version>-arm64-v8a.apkm`.
 
 Get the [latest release](../../releases).
 

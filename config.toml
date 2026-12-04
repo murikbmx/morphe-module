@@ -96,3 +96,19 @@ build-mode = "apk"
 arch = "all"
 version = "auto"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/proton-technologies-ag/protonvpn-secure-and-free-vpn"
+
+# Poweramp Equalizer with hxreborn/morphe-patches (Morphe based): "Unlock premium" (premium features, no trial).
+# Non-root APK only, same package name as the original: uninstall the original Poweramp Equalizer first.
+# The patches need the Play bundle (build-NNNN-bundle-play): taken from APKPure; APKMirror stops at older builds.
+# Fallback: the forum (https://forum.powerampapp.com/files/category/5-poweramp-equalizer/) -> upload to the
+# 'stock-apks' release as com.maxmpz.equalizer-<version>-arm64-v8a.apkm
+# https://github.com/hxreborn/morphe-patches
+[PowerampEqualizer]
+app-name = "PowerampEqualizer"
+pkg-name = "com.maxmpz.equalizer"
+patches-source = "hxreborn/morphe-patches"
+patches-version = "latest"
+rv-brand = "hxreborn"
+build-mode = "apk"
+arch = "arm64-v8a"
+version = "auto"
