@@ -66,6 +66,10 @@ root-apk-included-patches = "'Some Patch'"
 extra-patches-source = "MorpheApp/morphe-patches"
 extra-patches-version = "latest" # default: latest
 
+# patch the stock split bundle (.apkm) as is instead of the merged apk re-signed with the build key.
+# for patches that read the developer certificate of the stock app (e.g. Poweramp Equalizer). default: false
+patch-bundle = false
+
 # enables in-app update check for `apk` build-mode. default: false
 enable-update-checks = true
 

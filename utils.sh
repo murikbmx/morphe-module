@@ -1123,8 +1123,12 @@ build_rv() {
 			done
 			patcher_args+=("-p '${args[extra_ptjar]}'" "${sel[@]}")
 		fi
+		# patch-bundle: give the CLI the untouched split bundle, not the merged apk re-signed with our key
+		# (for patches that need the developer certificate of the stock app)
+		local patch_input=$stock_apk
+		if [ "${args[patch_bundle]}" = true ] && [ -f "${stock_apk}.apkm" ]; then patch_input="${stock_apk}.apkm"; fi
 		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
-			if ! patch_apk "$stock_apk" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
+			if ! patch_apk "$patch_input" "$patched_apk" "${patcher_args[*]}" "${args[cli]}" "${args[ptjar]}"; then
 				epr "Building '${table}' failed!"
 				# only the extra root apk failed: the module and the non-root apk are built,
 				# so the app still counts as built and the daily CI does not rebuild it every day
