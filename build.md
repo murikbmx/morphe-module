@@ -1,7 +1,6 @@
 Gboard: 18.5.4.993608717-release-arm64-v8a  
 GooglePhotos: 7.92.0.977185651  
 PowerampEqualizer: build-1035-bundle-play  
-⚠️ **PowerampEqualizer не собран:** ошибка при патчинге (apk). Подробности в логе сборки.  
 ProtonVPN: 5.22.3.0  
 YouTube: 21.35.448  
 Default Morphe settings for YouTube:  
