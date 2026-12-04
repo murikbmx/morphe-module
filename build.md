@@ -1,13 +1,15 @@
 Gboard: 18.5.4.993608717-release-arm64-v8a  
 GooglePhotos: 7.92.0.977185651  
+PowerampEqualizer: build-1035-bundle-play  
+⚠️ **PowerampEqualizer не собран:** ошибка при патчинге (apk). Подробности в логе сборки.  
 ProtonVPN: 5.22.3.0  
-YouTube: 21.30.216  
+YouTube: 21.35.448  
 Default Morphe settings for YouTube:  
-- morphe_shorts_quality_default_wifi = 1080
+- morphe_header_logo = PREMIUM
 - morphe_hide_end_screen_cards = true
 - morphe_hide_end_screen_suggested_video = true
-- morphe_header_logo = PREMIUM
 - morphe_shorts_autoplay = true
+- morphe_shorts_quality_default_wifi = 1080
 - morphe_video_quality_default_wifi = 1080  
 
 Non-root APK requires [MicroG-RE 7.4.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.4.0)  
@@ -389,14 +391,14 @@ Patches: RookieEnough/De-Vanced/patches-1.6.6.mpp
 
 </details>
 
-Patches: sashade8-ship-it/dual-vot-patches/patches-2.4.0-dualvot.8.5.4.mpp  
-[Changelog](https://github.com/sashade8-ship-it/dual-vot-patches/releases/tag/v2.4.0-dualvot.8.5.4)
+Patches: sashade8-ship-it/dual-vot-patches/patches-2.5.0-dualvot.8.5.4.mpp  
+[Changelog](https://github.com/sashade8-ship-it/dual-vot-patches/releases/tag/v2.5.0-dualvot.8.5.4)
 
-<details><summary>Patches release notes (v2.4.0-dualvot.8.5.4)</summary>
+<details><summary>Patches release notes (v2.5.0-dualvot.8.5.4)</summary>
 
-## Dual VoT Patches 2.4.0-dualvot.8.5.4
+## Dual VoT Patches 2.5.0-dualvot.8.5.4
 
-Stable automated update based on Morphe Patches 2.4.0.
+Stable automated update based on Morphe Patches 2.5.0.
 
 ### Included
 
