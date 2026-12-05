@@ -207,7 +207,21 @@ jobs:
       - name: Carry over unchanged apps
         run: |
           shopt -s nullglob
-          key() { sed -E 's/-v[0-9].*-non-root\.apk$/-non-root/; t; s/-v[0-9].*-root\.apk$/-root/; s/-v[0-9].*$//' <<<"$1"; }
+          # the app is found by its prefix, not by the version: versions like 'build-1035' don't start with a digit,
+          # and prefixes like 'proton-vpn' contain '-v'; the longest prefix wins
+          mapfile -t PREFIXES < <(awk '{ print length, $0 }' out/prefixes.txt | sort -rn | cut -d' ' -f2-)
+          key() {
+            local P
+            for P in "${PREFIXES[@]}"; do
+              case "$1" in
+              "$P"-module-v*) echo "${P}-module"; return ;;
+              "$P"-v*-non-root.apk) echo "${P}-non-root"; return ;;
+              "$P"-v*-root.apk) echo "${P}-root"; return ;;
+              "$P"-v*) echo "$P"; return ;;
+              esac
+            done
+            echo "$1"
+          }
           if [ "$RELEASE_KIND" = --prerelease ]; then SEL='select(.isPrerelease)'; else SEL='select(.isPrerelease | not)'; fi
           PREV=$(gh release list -L 400 --json tagName,isPrerelease,createdAt |
             jq -r "map($SEL | select(.tagName | test(\"^[0-9]+\$\"))) | sort_by(.createdAt) | reverse | .[0].tagName // empty")
