@@ -9,7 +9,8 @@ BUILD_DIR="build"
 #   stock     - own storage: the 'stock-apks' release of this repo (filled automatically by CI, or by hand)
 #   archive   - archive.org mirror
 #   apkpure   - APKPure app API (works on GitHub), used automatically for every app with pkg-name
-#   apkmirror - blocks GitHub runners (403), but works from home PCs
+#   apkmirror - blocks GitHub runners (403), but works from home PCs; on GitHub only through the WireGuard
+#               tunnel of APKMIRROR_NETNS (secret WG_CONFIG, scripts/wg-netns.sh)
 #   uptodown  - downloads need a captcha now, kept only as a last resort
 DL_SRCS=("direct" "stock" "archive" "apkpure" "apkmirror" "uptodown")
 STOCK_TAG="stock-apks"
@@ -332,7 +333,13 @@ _req() {
 			return
 		fi
 	fi
-	if ! curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" --connect-timeout 10 --retry 1 --fail -s -S "$@" "$ip" -o "$dlp"; then
+	# APKMIRROR_NETNS: APKMirror requests go through the WireGuard tunnel of that namespace (scripts/wg-netns.sh),
+	# as the current user, so the files stay ours
+	local run=()
+	if [ -n "${APKMIRROR_NETNS-}" ] && [[ $ip == https://www.apkmirror.com/* ]]; then
+		run=(sudo -n ip netns exec "$APKMIRROR_NETNS" setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups)
+	fi
+	if ! "${run[@]}" curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" --connect-timeout 10 --retry 1 --fail -s -S "$@" "$ip" -o "$dlp"; then
 		wpr "Request failed: $ip"
 		if [ "$dlp" != - ]; then rm -f "$dlp"; fi
 		return 1

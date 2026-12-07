@@ -33,6 +33,8 @@ Get the [latest release](../../releases).
 - Morphe settings with custom defaults (`settings-defaults` in `config.toml`), can still be changed in the app:
   header logo **Premium**, **Shorts autoplay** on, default video and Shorts quality on Wi-Fi **1080p**
 - Daily CI: rebuilds an app automatically when a new release of its patches appears
+- APKMirror on GitHub: optional WireGuard tunnel to your own server (secret `WG_CONFIG`, a wg-quick client config).
+  Only APKMirror requests use it (`scripts/wg-netns.sh`); without the secret or when the server is down, APKMirror is skipped
 - Module updates through the Magisk/KernelSU manager (`updateJson`)
 - Module:
   - installs the matching stock YouTube version itself if needed

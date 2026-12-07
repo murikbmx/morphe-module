@@ -161,8 +161,9 @@ for table_name in $(toml_get_table_names); do
 	# APKMirror answers 403 to GitHub runners and Uptodown needs a captcha: don't even try them on GitHub
 	# (they still work for local builds). Set MIRRORS_ON_CI=true to try them anyway.
 	app_args[apkmirror_hint]=${app_args[apkmirror_dlurl]}
+	# APKMirror works on GitHub through the home WireGuard tunnel (APKMIRROR_NETNS, set when it is up)
 	if [ "${GITHUB_ACTIONS-}" = true ] && [ "${MIRRORS_ON_CI-}" != true ]; then
-		app_args[apkmirror_dlurl]=""
+		if [ -z "${APKMIRROR_NETNS-}" ]; then app_args[apkmirror_dlurl]=""; fi
 		app_args[uptodown_dlurl]=""
 	fi
 	# APKPure API is used for every app with a known package name (it works on GitHub too)
