@@ -115,3 +115,21 @@ build-mode = "apk"
 arch = "arm64-v8a"
 version = "auto"
 patch-bundle = true # "Unlock premium" needs the developer certificate: patch the stock bundle, not the merged re-signed apk
+
+# Twitch with jordanwoodson/lurk-morphe-patches (Morphe based): ad blocking (ad-free backup stream or muted breaks),
+# no analytics, 7TV/BetterTTV/FrankerFaceZ emotes, deleted messages, auto-claim of channel points and Drops,
+# background audio, sleep timer and more. Non-root APK only, no MicroG needed.
+# Same package name as the original: uninstall the original Twitch first.
+# Sign in with the Twitch username and password: Google sign-in can fail in the re-signed app.
+# Stock apk: APKPure (XAPK, merged); APKMirror for local builds.
+# https://github.com/jordanwoodson/lurk-morphe-patches
+[Twitch]
+app-name = "Twitch"
+pkg-name = "tv.twitch.android.app"
+patches-source = "jordanwoodson/lurk-morphe-patches"
+patches-version = "latest"
+rv-brand = "Lurk"
+build-mode = "apk"
+arch = "arm64-v8a"
+version = "auto"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/twitch-interactive-inc/twitch"

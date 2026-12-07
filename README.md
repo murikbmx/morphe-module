@@ -19,6 +19,11 @@ Magisk / KernelSU / APatch modules and non-root APKs (arm64-v8a) for:
   The stock Play bundle (`build-NNNN-bundle-play`) comes from APKPure; if it is missing there, take it from the
   [Poweramp forum](https://forum.powerampapp.com/files/category/5-poweramp-equalizer/) and upload it to `stock-apks` as
   `com.maxmpz.equalizer-<version>-arm64-v8a.apkm`.
+- **Twitch** (non-root APK only) patched with [**Lurk**](https://github.com/jordanwoodson/lurk-morphe-patches) (Morphe based):
+  ad blocking (ad-free backup stream or muted ad breaks), no analytics, 7TV/BetterTTV/FrankerFaceZ emotes, deleted messages,
+  auto-claim of channel points and Drops, background audio, sleep timer and more. Same package name as the original app:
+  uninstall the original first. Sign in with the Twitch username and password (Google sign-in can fail in the re-signed app).
+  The stock apk comes from APKPure.
 
 Get the [latest release](../../releases).
 
@@ -36,7 +41,7 @@ Get the [latest release](../../releases).
   - action button in the root manager to enable/disable mounting
 
 Non-root APKs: install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) first, then `youtube-dualvot-v*-non-root.apk`
-and/or `googlephotos-devanced-v*-non-root.apk` from the release (`gboard-wu-v*.apk` and `proton-vpn-hxreborn-v*.apk` don't need MicroG). They install next to the original apps (different package names), no root needed.
+and/or `googlephotos-devanced-v*-non-root.apk` from the release (`gboard-wu-v*.apk`, `proton-vpn-hxreborn-v*.apk` and `twitch-lurk-v*.apk` don't need MicroG). They install next to the original apps (different package names), no root needed.
 
 Root APKs: `youtube-dualvot-v*-root.apk` and `googlephotos-devanced-v*-root.apk` are full apks patched like the modules
 (native libs inside): original package names (`com.google.android.youtube`, `com.google.android.apps.photos`), no MicroG
@@ -98,5 +103,5 @@ Patches by [sashade8-ship-it/dual-vot-patches](https://github.com/sashade8-ship-
 
 ## Updates for non-root APKs
 Use [Obtainium](https://github.com/ImranR98/Obtainium): add this repository and set "Filter APKs by regular expression"
-per app: `youtube-dualvot-v.*-non-root\.apk` (root apk: `youtube-dualvot-v.*[0-9]-root\.apk`), `googlephotos-devanced-v.*-non-root\.apk` (root apk: `googlephotos-devanced-v.*[0-9]-root\.apk`), `gboard-wu-v.*\.apk`, `proton-vpn-hxreborn-v.*\.apk`.
+per app: `youtube-dualvot-v.*-non-root\.apk` (root apk: `youtube-dualvot-v.*[0-9]-root\.apk`), `googlephotos-devanced-v.*-non-root\.apk` (root apk: `googlephotos-devanced-v.*[0-9]-root\.apk`), `gboard-wu-v.*\.apk`, `proton-vpn-hxreborn-v.*\.apk`, `twitch-lurk-v.*\.apk`.
 Every release contains all apps, so let Obtainium take the version from the APK, not from the release tag.
