@@ -132,4 +132,5 @@ rv-brand = "Lurk"
 build-mode = "apk"
 arch = "arm64-v8a"
 version = "auto"
+dpi = "120-480dpi" # APKMirror has no nodpi variant of Twitch: the universal bundle covers phones up to 480 dpi (Pixel 8)
 apkmirror-dlurl = "https://www.apkmirror.com/apk/twitch-interactive-inc/twitch"

@@ -40,9 +40,11 @@ up() {
 	# keep only what 'wg setconf' knows (no Address, DNS, MTU...)
 	grep -viE '^[[:space:]]*(Address|DNS|MTU|Table|PreUp|PostUp|PreDown|PostDown|SaveConfig)[[:space:]]*=' "$conf" >"$stripped"
 
+	# Ubuntu's AppArmor profile for wg lets it open neither files nor a pipe of another user
+	# ('fopen: Permission denied'): root's own cat feeds it through root's own pipe
 	if ! sudo ip netns add "$ns" ||
 		! sudo ip link add wg-"$ns" type wireguard ||
-		! sudo wg setconf wg-"$ns" "$stripped" ||
+		! sudo sh -c 'cat | wg setconf "$1" /dev/stdin' sh wg-"$ns" <"$stripped" ||
 		! sudo ip link set wg-"$ns" netns "$ns"; then
 		rm -f "$stripped"
 		sudo ip link del wg-"$ns" 2>/dev/null
