@@ -2,6 +2,7 @@ Gboard: 18.5.4.993608717-release-arm64-v8a
 GooglePhotos: 7.92.0.977185651  
 PowerampEqualizer: build-1035-bundle-play  
 ProtonVPN: 5.22.3.0  
+Twitch: 32.3.0  
 YouTube: 21.35.448  
 Default Morphe settings for YouTube:  
 - morphe_header_logo = PREMIUM
@@ -11,57 +12,36 @@ Default Morphe settings for YouTube:
 - morphe_shorts_quality_default_wifi = 1080
 - morphe_video_quality_default_wifi = 1080  
 
-Non-root APK requires [MicroG-RE 7.4.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.4.0)  
-MicroG-RE for arm64-v8a: [microg-7.4.0-icon-arm64-v8a.apk](https://github.com/MorpheApp/MicroG-RE/releases/download/7.4.0/microg-7.4.0-icon-arm64-v8a.apk)  
+Non-root APK requires [MicroG-RE 7.5.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.5.0)  
+MicroG-RE for arm64-v8a: [microg-7.5.0-icon-arm64-v8a.apk](https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-icon-arm64-v8a.apk)  
 Root APK (*-root.apk): original package name, no MicroG (YouTube: no stream spoofing). Full apk with native libs, install it in place of the original app with root  
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube module from Play Store  
 
 Patches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)  
 Builder: [morphe-module](https://github.com/murikbmx/morphe-module), based on [revanced-magisk-module](https://github.com/j-hc/revanced-magisk-module)
   
-Patches: hxreborn/morphe-patches/patches-1.98.0.mpp  
-[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.98.0)
+Patches: hxreborn/morphe-patches/patches-1.99.0.mpp  
+[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.99.0)
 
-<details><summary>Patches release notes (v1.98.0)</summary>
+<details><summary>Patches release notes (v1.99.0)</summary>
 
-## [1.98.0](https://github.com/hxreborn/morphe-patches/compare/v1.97.0...v1.98.0) (2026-12-06)
+## [1.99.0](https://github.com/hxreborn/morphe-patches/compare/v1.98.0...v1.99.0) (2026-12-07)
 
 ### Bug Fixes
 
-* **AliExpress - Collect daily coins:** report interrupted browse rounds ([0b8d6a1](https://github.com/hxreborn/morphe-patches/commit/0b8d6a14ed4eb8e5e03c30f2a444f419a20f242f))
-* **atvTools - Unlock premium:** match native targets by version code ([d55015a](https://github.com/hxreborn/morphe-patches/commit/d55015a05616898a30cbbe909a0fee5a9f4fd6cb))
-* **PCAPdroid - Unlock premium:** stop crash after tutorial ([78c3130](https://github.com/hxreborn/morphe-patches/commit/78c313075a7affe76392562e6e38291c24ee9454)), closes [#1317](https://github.com/hxreborn/morphe-patches/issues/1317)
-* **Pydroid 3 - Unlock premium:** restore installs from repository plugin ([042a7d9](https://github.com/hxreborn/morphe-patches/commit/042a7d9c8ef15ffe123034bba30b049a42b66099)), closes [#1272](https://github.com/hxreborn/morphe-patches/issues/1272)
-* **Shared - Floating navigation bar:** keep tab badges untinted ([ad83aee](https://github.com/hxreborn/morphe-patches/commit/ad83aee479b0f7cf54f85cf2b1045a76f89a37b4))
-* **Shared - Floating navigation bar:** match app menu switch style ([61f159c](https://github.com/hxreborn/morphe-patches/commit/61f159c829a3f38e61bc3cf7c9701a4381615149))
-* **Shared - Floating navigation bar:** require swipe for drag switching ([12d1901](https://github.com/hxreborn/morphe-patches/commit/12d19017204b63577bdb835f149b4a5a7948952f)), closes [#1315](https://github.com/hxreborn/morphe-patches/issues/1315)
-* **Shared - GmsCore support:** allow Google sign-in in clones ([26fcdcd](https://github.com/hxreborn/morphe-patches/commit/26fcdcdd10293320d44f00ea456d558da4f4dcba)), closes [#1328](https://github.com/hxreborn/morphe-patches/issues/1328)
-* **Viber - Floating navigation bar:** name layout hooks in full ([110e8e8](https://github.com/hxreborn/morphe-patches/commit/110e8e8b735db2ca35dee027f88764cbd064d89b))
-* **X-plore File Manager - GmsCore support:** copy to chosen Drive folder ([eafdc71](https://github.com/hxreborn/morphe-patches/commit/eafdc71da640d0c360c0e6bcfb3a6c6bff18e3f3))
-* **X-plore File Manager - Unlock premium:** fix WebDAV folders and moves ([9c76172](https://github.com/hxreborn/morphe-patches/commit/9c761726d8e3b25ece9809d9c50f33e0ec6f5b93))
+* **AliExpress - Collect daily coins:** finish browse tasks on any launch ([54779a2](https://github.com/hxreborn/morphe-patches/commit/54779a212090ad32d6a3c625352cd3acb32fd97d))
+* **AliExpress - Use daily spin:** retry on next launch after a stop ([a91c875](https://github.com/hxreborn/morphe-patches/commit/a91c875211d2c4804ed323d06222f9417b1526c2))
+* **Echogram - Unlock premium:** allow Cloud Sync only for subscribers ([f52ba4b](https://github.com/hxreborn/morphe-patches/commit/f52ba4b4bde241a3299e2369da7833b3204826a8)), closes [#1349](https://github.com/hxreborn/morphe-patches/issues/1349)
+* **VPN Super - Unlock premium:** stop LIAPP crash on added profile file ([cb02db7](https://github.com/hxreborn/morphe-patches/commit/cb02db768129d24b2ca1ab86dc636eb352940452)), closes [#1341](https://github.com/hxreborn/morphe-patches/issues/1341)
 
 ### New Features
 
-* **AliExpress - Collect daily coins:** claim browse and campaign coins ([391f65b](https://github.com/hxreborn/morphe-patches/commit/391f65b24c8e3545947777dcf7d95c3b602abcb3))
-* **AliExpress - Collect daily coins:** complete surprise item tasks ([88d64dc](https://github.com/hxreborn/morphe-patches/commit/88d64dce01dcd2c566e57301d028efa2b15abd1d))
-* **Glassify - Disable tracking:** stop analytics and crash reports ([404429a](https://github.com/hxreborn/morphe-patches/commit/404429a61e3978ae40bc8642911478a048040c12))
-* **Glassify - Unlock Pro:** unlock all widgets and styles, remove ads ([40a4c11](https://github.com/hxreborn/morphe-patches/commit/40a4c117e4c154925488168675e034f45797e893))
-* **Proton Pass - Skip autofill confirmation:** skip web login warning ([b0a296e](https://github.com/hxreborn/morphe-patches/commit/b0a296e0f9f3f5300a505e507b8f52dce2698e2d)), closes [#1324](https://github.com/hxreborn/morphe-patches/issues/1324)
-* **Shared - Floating navigation bar:** add glass lens on press ([648b6e4](https://github.com/hxreborn/morphe-patches/commit/648b6e4b8b8ca62c74de6a2b3063d4db933ed13b)), closes [#1308](https://github.com/hxreborn/morphe-patches/issues/1308)
-* **Shared - Floating navigation bar:** add tab switching while dragging ([45474af](https://github.com/hxreborn/morphe-patches/commit/45474afadde89a66ce3e8a86b2b3025f94de9fb8))
-* **Shared - Floating navigation bar:** lower default blur and opacity ([5576c37](https://github.com/hxreborn/morphe-patches/commit/5576c372902ad5d2aa4c082416becfda547fe806))
-* **Shared - Floating navigation bar:** spring-animate the tab highlight ([c639ab4](https://github.com/hxreborn/morphe-patches/commit/c639ab4e7866ca8c62108e9d2c65e55760cdd1cf)), closes [#1308](https://github.com/hxreborn/morphe-patches/issues/1308)
-* **Viber - Floating navigation bar:** show tabs in a glass bar ([e60c8cd](https://github.com/hxreborn/morphe-patches/commit/e60c8cd05e6c8182ba26f9a1cc7978fb4eb3cd59))
-* **Viber - Keep edit history:** export, import and clear saved versions ([7010e69](https://github.com/hxreborn/morphe-patches/commit/7010e693c460e5f0d140467133e35cef01f89214))
-* **Viber - Keep edit history:** list past versions of edited messages ([f28e381](https://github.com/hxreborn/morphe-patches/commit/f28e381d73b0c45e5039fab84952b9c26cd5663b)), closes [#1332](https://github.com/hxreborn/morphe-patches/issues/1332)
-* **Viber - Keep edit history:** save versions of own edits ([a892c46](https://github.com/hxreborn/morphe-patches/commit/a892c466ba5ca56d27719dddc195f049d553ed25))
-* **Viber - Keep edit history:** skip repeated versions on import ([b454f0a](https://github.com/hxreborn/morphe-patches/commit/b454f0ab0ccfca0c4df43e0e0e165e5b1000e29f))
-* **Viber - Patches menu:** add Bulgarian translation ([e3cc328](https://github.com/hxreborn/morphe-patches/commit/e3cc328856538e41b2c22c844664009d584ad28b))
-
-### Updated App Support
-
-* **Clip Studio Paint:** add support for `5.2.0` ([ee3041e](https://github.com/hxreborn/morphe-patches/commit/ee3041ef7cc2cc57d30abb922733a379056ef60c)), closes [#1300](https://github.com/hxreborn/morphe-patches/issues/1300)
-* **Notesnook:** add support for the GitHub release of `3.4.17` ([ee2f4de](https://github.com/hxreborn/morphe-patches/commit/ee2f4decf0c40e38c071257e585499ec2279954f)), closes [#1313](https://github.com/hxreborn/morphe-patches/issues/1313)
+* **AliExpress - Collect daily coins:** include by default ([899b106](https://github.com/hxreborn/morphe-patches/commit/899b1067cbcb6d9532c5125400c644006bf259c9))
+* **AliExpress - Use daily spin:** include by default ([4b7d287](https://github.com/hxreborn/morphe-patches/commit/4b7d2878717d7584503301ca069e12c234097867))
+* **ATV Launcher - Unlock Pro:** remove 14-day trial ([3e7fa7b](https://github.com/hxreborn/morphe-patches/commit/3e7fa7b0a69153b130ccb8622f45f6aba81cac95))
+* **TradingView - Hide watchlist bar:** hide Add list on free plans ([f67475f](https://github.com/hxreborn/morphe-patches/commit/f67475f0fb025fd48fa1e12f64cdf54279ccb8e0)), closes [#1325](https://github.com/hxreborn/morphe-patches/issues/1325)
+* **Viber - Fix chat time after draft:** restore last message time ([2ddd1d4](https://github.com/hxreborn/morphe-patches/commit/2ddd1d4b8361c9033685e90ebf608af8d311043f)), closes [#1346](https://github.com/hxreborn/morphe-patches/issues/1346)
+* **Viber - Hide Viber Dating:** hide Settings entry, banner and icon ([d81c290](https://github.com/hxreborn/morphe-patches/commit/d81c29091d9e808dd698a329ba7c2de1795ef2ea)), closes [#1345](https://github.com/hxreborn/morphe-patches/issues/1345)
 
 </details>
 
@@ -109,6 +89,87 @@ Patches: jasonwu1994/Gboard-patches/patches-4.7.0.mpp
 </details>
 
 CLI: MorpheApp/morphe-cli/morphe-desktop-2.6.3-all.jar  
+Patches: jordanwoodson/lurk-morphe-patches/patches-1.24.0.mpp  
+[Changelog](https://github.com/jordanwoodson/lurk-morphe-patches/releases/tag/v1.24.0)
+
+<details><summary>Patches release notes (v1.24.0)</summary>
+
+## [1.24.0](https://github.com/jordanwoodson/lurk-morphe-patches/compare/v1.23.1...v1.24.0) (2026-12-04)
+
+### Kick
+
+#### ✨ New Features
+
+* add **System navigation bar** ([c5b1a4f](https://github.com/jordanwoodson/lurk-morphe-patches/commit/c5b1a4f569a59b64141a1bd834de60d2058e5e70))
+* add **Tabletop mode** for half-open foldables ([2ac8bf1](https://github.com/jordanwoodson/lurk-morphe-patches/commit/2ac8bf1d02ad0b880ea8187d2fdfae2e3d88ce6f))
+
+#### 🚀 Updated App Support
+
+* support Kick 40.35.8 ([c95a865](https://github.com/jordanwoodson/lurk-morphe-patches/commit/c95a86591235ff4c91ec341ec7bc92231a8112b2))
+
+#### 🐛 Bug Fixes
+
+* **Chat search**'s button is no longer hidden under the leaderboard ([1ac239b](https://github.com/jordanwoodson/lurk-morphe-patches/commit/1ac239b3e731e18d6ac487390318c8cb4747b8ca))
+* **Default video quality** keeps a quality picked in the player on mobile data ([f90275e](https://github.com/jordanwoodson/lurk-morphe-patches/commit/f90275e7dbf63a77a6c9dbd76ea82955a8397a09))
+* **Disable autoplay**'s description says once that it needs a restart ([94c8e0b](https://github.com/jordanwoodson/lurk-morphe-patches/commit/94c8e0b9e073fde08e7f373a2db6b8f506a78fd0))
+* Kick's JavaScript settings load on Android 7 ([07de4af](https://github.com/jordanwoodson/lurk-morphe-patches/commit/07de4afeeb83ff3e1f0038ec09fb7cff1fe30c45))
+* make chat replay follow recorded streams ([53ae857](https://github.com/jordanwoodson/lurk-morphe-patches/commit/53ae85766d81375eaaefc8a4ef25309466d9579f))
+* **Mute live ads** covers a whole long ad and ends its break when switched off ([c71bd0d](https://github.com/jordanwoodson/lurk-morphe-patches/commit/c71bd0d3dbbd722af25c4ce1cf0c591e2a2f80ac))
+
+### Rumble
+
+#### ✨ New Features
+
+* add **Tabletop mode** for half-open foldables ([b50041e](https://github.com/jordanwoodson/lurk-morphe-patches/commit/b50041ec38ddb3aaae472abbb49a2662a45357c1))
+
+#### 🐛 Bug Fixes
+
+* Hide related videos also leaves out the "still looking" card on wide screens ([f3e7a3c](https://github.com/jordanwoodson/lurk-morphe-patches/commit/f3e7a3c4ef049300a517d2aa577571b3a04dbc2b))
+* Hide related videos no longer leaves Rumble's "still looking for related videos" card ([676cdfe](https://github.com/jordanwoodson/lurk-morphe-patches/commit/676cdfe9e664a936f0797e66b9fd80978f518b91))
+* On mobile data says what happens when every quality is above the limit ([548a904](https://github.com/jordanwoodson/lurk-morphe-patches/commit/548a9046673a8999e8cc5206b9e0b011395b4173))
+* Pause Lurk leaves the **startup tab** Rumble remembered ([4017b33](https://github.com/jordanwoodson/lurk-morphe-patches/commit/4017b33126b824afb9943e819364fc84775ebcc4))
+* **Player gestures** gives the brightness back when the video leaves without a touch ([a6abb25](https://github.com/jordanwoodson/lurk-morphe-patches/commit/a6abb25e63b8f3646d34f384f30824d36d47d9b8))
+* **Remote control** leaves OK, left and right to an open menu ([3f2dc69](https://github.com/jordanwoodson/lurk-morphe-patches/commit/3f2dc692bf820b30651cf01547ab89979df70b55))
+* **Show video stats** appears when it is turned on over a paused video ([713adf2](https://github.com/jordanwoodson/lurk-morphe-patches/commit/713adf29b73d9ac809b64958cafb2acb15efb0d5))
+* **Show video stats** shows latency only on a live stream ([9f848a9](https://github.com/jordanwoodson/lurk-morphe-patches/commit/9f848a998601c13a290c79a29bf9afb7948ace16))
+* **Show video stats** stops refreshing while Rumble is behind another app ([6309cef](https://github.com/jordanwoodson/lurk-morphe-patches/commit/6309cef317ae2ff2a50a9bb4f86a6fb7f7d89b24))
+* **Tabletop mode** leaves Home and the mini player at full width ([ca283e5](https://github.com/jordanwoodson/lurk-morphe-patches/commit/ca283e5b94a5ff455107f94332cc10f0dd7b68b0))
+* **Video info while paused** no longer covers the player's menu ([f65f86f](https://github.com/jordanwoodson/lurk-morphe-patches/commit/f65f86f60519a231d4a777d050d8263736cea352))
+
+### Twitch
+
+#### ✨ New Features
+
+* add **Hide follow and notification buttons** ([5653a44](https://github.com/jordanwoodson/lurk-morphe-patches/commit/5653a448151c96ac2c05740d605d59d07c31fe53))
+* add **Hold for 2x speed** ([c85bd71](https://github.com/jordanwoodson/lurk-morphe-patches/commit/c85bd713bb1c11446fa8ac1af5295dc03c4b93bc))
+* add **Tabletop mode** for half-open foldables ([b06fa42](https://github.com/jordanwoodson/lurk-morphe-patches/commit/b06fa42eb29110705770b2f3e4e3e207165d4234))
+
+#### 🚀 Updated App Support
+
+* support Twitch 32.3.0 ([09d353a](https://github.com/jordanwoodson/lurk-morphe-patches/commit/09d353a1b16cb47aea50816010fd2035853ab226))
+
+#### 🐛 Bug Fixes
+
+* **Fill screen** no longer calls Android 9's cutout API on Android 8 ([24f596b](https://github.com/jordanwoodson/lurk-morphe-patches/commit/24f596b9b3775fe734b665435f733da6ae28573c))
+* keep **Mute live ads** off the ad-free feed ([98c9da7](https://github.com/jordanwoodson/lurk-morphe-patches/commit/98c9da7a741a83461468fede6d5742a3a6ed88e1))
+* **Mute live ads** no longer lets one player's ad-free feed unmute another player's ad ([f295b78](https://github.com/jordanwoodson/lurk-morphe-patches/commit/f295b78460520bc84a25fcc5f9f2a9b621b12c73))
+* **Mute live ads** takes its cues again when the backup feed is given up ([319c9f1](https://github.com/jordanwoodson/lurk-morphe-patches/commit/319c9f194287b28c073d963f4e0676821d467d7d))
+* **Show video stats** names its button for screen readers ([a57801e](https://github.com/jordanwoodson/lurk-morphe-patches/commit/a57801e39318272bedd202a68a6f6220c06b64a1))
+
+### Shared
+
+#### ✨ New Features
+
+* translate Lurk's settings, starting with Spanish ([5b3b6df](https://github.com/jordanwoodson/lurk-morphe-patches/commit/5b3b6df076df231adf01027d6bc808a14bbfa1aa))
+
+#### 🐛 Bug Fixes
+
+* Lurk settings keeps a dialog's text through a turn and shows its switches in the light theme ([e202ca0](https://github.com/jordanwoodson/lurk-morphe-patches/commit/e202ca01e5dfc05805bb52069986ba5af3672d72))
+* **Tabletop mode** lets go of an activity when it is destroyed ([a2a2eb5](https://github.com/jordanwoodson/lurk-morphe-patches/commit/a2a2eb50fcef2b31b3c19a69f2ad2e24ef10981b))
+* **Tabletop mode** starts from a settled landscape layout ([8b0a940](https://github.com/jordanwoodson/lurk-morphe-patches/commit/8b0a940ad40bdc252b9a86aa87f26e4705846190))
+
+</details>
+
 Patches: MorpheApp/morphe-patches/patches-2.5.0.mpp  
 [Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0)
 
