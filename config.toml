@@ -25,6 +25,7 @@ version = "auto" # newest version supported by the patches, downloaded exactly
 module-prop-name = "youtube-dualvot-dev"
 included-patches = "'Voice over translation' 'Yandex voice-over translation'"
 module-excluded-patches = "'Spoof video streams'" # not needed with root: the module uses the real Google services
+apk-excluded-patches = "'Custom branding'" # non-root apk: keep the original YouTube icon and name (the module never gets it)
 # Default values of Morphe settings baked into the APK and the module (can still be changed in Morphe settings).
 # key=value, separated by spaces/new lines. The build of this app fails if a key is not found in the patches.
 #   morphe_header_logo                 Header logo: DEFAULT, REGULAR, PREMIUM, MORPHE
