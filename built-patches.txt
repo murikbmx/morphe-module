@@ -1,7 +1,7 @@
 GboardLite|kveld9/kveld-morphe-patches/patches-2.11.0.mpp
-Gboard|jasonwu1994/Gboard-patches/patches-5.0.0.mpp
+Gboard|jasonwu1994/Gboard-patches/patches-5.0.1.mpp
 GooglePhotos|RookieEnough/De-Vanced/patches-1.6.6.mpp
-PowerampEqualizer|hxreborn/morphe-patches/patches-1.101.0.mpp
-ProtonVPN|hxreborn/morphe-patches/patches-1.101.0.mpp
-Twitch|jordanwoodson/lurk-morphe-patches/patches-1.24.0.mpp
+PowerampEqualizer|hxreborn/morphe-patches/patches-1.102.0.mpp
+ProtonVPN|hxreborn/morphe-patches/patches-1.102.0.mpp
+Twitch|jordanwoodson/lurk-morphe-patches/patches-1.25.0.mpp
 YouTube|sashade8-ship-it/dual-vot-patches/patches-2.5.0-dualvot.8.6.0.mpp
