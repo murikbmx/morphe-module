@@ -133,7 +133,7 @@ jobs:
           compression-level: 0
 
   # 2) Publishing. No third-party code runs here: re-sign with the own key, store stock apks,
-  #    carry unchanged apps over, create the release, update module update files and the build state.
+  #    create the release (only the apps built now), update module update files and the build state.
   release:
     needs: build
     if: ${{ needs.build.outputs.built == 'true' }}
@@ -227,57 +227,21 @@ jobs:
               gh release delete-asset stock-apks "$OLD" --yes || :
             done
 
-      # every release has every app: files of apps that were not rebuilt now are copied from the previous
-      # release of the same channel, so module updates and Obtainium always find them in the newest release
-      - name: Carry over unchanged apps
+      # a release holds only the apps built now; the files of the other apps stay in their older releases
+      - name: Anything to release?
+        id: files
         run: |
           shopt -s nullglob
-          # the app is found by its prefix, not by the version: versions like 'build-1035' don't start with a digit,
-          # and prefixes like 'proton-vpn' contain '-v'; the longest prefix wins
-          mapfile -t PREFIXES < <(awk '{ print length, $0 }' out/prefixes.txt | sort -rn | cut -d' ' -f2-)
-          key() {
-            local P
-            for P in "${PREFIXES[@]}"; do
-              case "$1" in
-              "$P"-module-v*) echo "${P}-module"; return ;;
-              "$P"-v*-non-root.apk) echo "${P}-non-root"; return ;;
-              "$P"-v*-root.apk) echo "${P}-root"; return ;;
-              "$P"-v*) echo "$P"; return ;;
-              esac
-            done
-            echo "$1"
-          }
-          if [ "$RELEASE_KIND" = --prerelease ]; then SEL='select(.isPrerelease)'; else SEL='select(.isPrerelease | not)'; fi
-          PREV=$(gh release list -L 400 --json tagName,isPrerelease,createdAt |
-            jq -r "map($SEL | select(.tagName | test(\"^[0-9]+\$\"))) | sort_by(.createdAt) | reverse | .[0].tagName // empty")
-          if [ -z "$PREV" ]; then echo "no previous release"; exit 0; fi
-          base() { local b=${1%-module}; b=${b%-non-root}; echo "${b%-root}"; }
-          # an app is carried over as a whole, only if none of its files were built now:
-          # no stale root apk next to a fresh module, no old apk next to a fresh one under a new name
-          declare -A BUILT=()
-          for F in out/build/*; do BUILT[$(base "$(key "${F##*/}")")]=1; done
-          PREV_ASSETS=$(gh release view "$PREV" --json assets -q '.assets[].name')
-          declare -A PREV_KEYS=()
-          for N in $PREV_ASSETS; do PREV_KEYS[$(key "$N")]=1; done
-          CARRIED=()
-          for N in $PREV_ASSETS; do
-            K=$(key "$N"); BASE=$(base "$K")
-            if [ -n "${BUILT[$BASE]-}" ] || ! grep -qxF "$BASE" out/prefixes.txt; then continue; fi
-            # leftover apk from before the '-non-root' suffix
-            if [ "$K" = "$BASE" ] && [ -n "${PREV_KEYS[${BASE}-non-root]-}" ]; then continue; fi
-            gh release download "$PREV" -p "$N" -D out/build --clobber
-            CARRIED+=("$N")
-          done
-          if [ ${#CARRIED[@]} -gt 0 ]; then
-            {
-              echo ""
-              echo "Без изменений, перенесено из релиза ${PREV}:  "
-              for N in "${CARRIED[@]}"; do echo "- ${N}  "; done
-            } >>out/build.md
+          FILES=(out/build/*)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "::warning::Nothing was built: no release"
+            echo "any=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "any=true" >> "$GITHUB_OUTPUT"
           fi
-          ls -lh out/build
 
       - name: Release title
+        if: ${{ steps.files.outputs.any == 'true' }}
         id: title
         run: |
           # "App: version" lines of the build log, e.g. "YouTube 21.30.216 · GooglePhotos 7.92.0.977185651"
@@ -289,6 +253,7 @@ jobs:
           echo "RELEASE_TITLE=${TITLE}" >> "$GITHUB_OUTPUT"
 
       - name: Upload release
+        if: ${{ steps.files.outputs.any == 'true' }}
         env:
           TITLE: ${{ steps.title.outputs.RELEASE_TITLE }}
         run: |
@@ -301,27 +266,48 @@ jobs:
           fi
 
       - name: Delete old releases
+        if: ${{ steps.files.outputs.any == 'true' }}
         env:
           KEEP_STABLE: 10 # stable releases to keep
           KEEP_DEV: 5     # pre-releases (dev) to keep
         run: |
-          RELS=$(gh release list -L 400 --json tagName,isPrerelease,createdAt | jq 'map(select(.tagName != "stock-apks"))')
-          {
-            jq -r 'map(select(.isPrerelease | not)) | sort_by(.createdAt) | reverse | .[env.KEEP_STABLE | tonumber:][] | .tagName' <<<"$RELS"
-            jq -r 'map(select(.isPrerelease)) | sort_by(.createdAt) | reverse | .[env.KEEP_DEV | tonumber:][] | .tagName' <<<"$RELS"
-          } | while read -r OLD; do
-            [ -z "$OLD" ] && continue
-            echo "Deleting old release $OLD"
-            gh release delete "$OLD" --yes --cleanup-tag || :
+          # a release stays while it holds the newest files of an app from the config: module update files
+          # and Obtainium point there, since newer releases have only other apps
+          mapfile -t PREFIXES < <(awk '{ print length, $0 }' out/prefixes.txt | sort -rn | cut -d' ' -f2-)
+          app() {
+            local P
+            for P in "${PREFIXES[@]}"; do
+              case "$1" in "$P"-*) echo "$P"; return ;; esac
+            done
+          }
+          RELS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -s 'add | map(select(.tag_name | test("^[0-9]+$"))) | sort_by(.tag_name | tonumber) | reverse')
+          for PRE in false true; do
+            if [ "$PRE" = true ]; then KEEP=$KEEP_DEV; else KEEP=$KEEP_STABLE; fi
+            declare -A SEEN=()
+            N=0
+            while IFS=' ' read -r T ASSETS; do
+              [ -n "$T" ] || continue
+              N=$((N + 1)); NEEDED=""
+              for A in $ASSETS; do
+                P=$(app "$A")
+                if [ -n "$P" ] && [ -z "${SEEN[$P]-}" ]; then SEEN[$P]=1; NEEDED+=" $P"; fi
+              done
+              if [ "$N" -le "$KEEP" ]; then continue; fi
+              if [ -n "$NEEDED" ]; then echo "Keeping old release $T: newest files of$NEEDED"; continue; fi
+              echo "Deleting old release $T"
+              gh release delete "$T" --yes --cleanup-tag || :
+            done < <(jq -r --argjson pre "$PRE" '.[] | select(.prerelease == $pre) | "\(.tag_name) \([.assets[].name] | join(" "))"' <<<"$RELS")
+            unset SEEN
           done
 
       - name: Update module update files, changelog and build state
+        if: ${{ steps.files.outputs.any == 'true' }}
         run: |
           git checkout -f "$UPDATE_BRANCH" || git switch --discard-changes --orphan "$UPDATE_BRANCH"
           cp -f out/build.md build.md
 
-          # module update files point to the new release; versionCode comes from the module itself,
-          # so carried (unchanged) modules don't show up as an update in the root manager
+          # update files of the modules built now point to the new release; the other modules' files
+          # keep pointing to their older releases, which are not deleted while they hold the newest files
           for OUTPUT in out/build/*module*.zip; do
             [ -f "$OUTPUT" ] || continue
             NAME=${OUTPUT##*/}
@@ -349,6 +335,7 @@ jobs:
           cat built-patches.txt
 
       - name: Commit module json changes
+        if: ${{ steps.files.outputs.any == 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

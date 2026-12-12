@@ -79,7 +79,9 @@ APKPure, APKMirror (blocked on GitHub runners, works on a home PC) and Uptodown.
 is saved to the storage (last 3 versions per app are kept). If no source has the version the patches need,
 the build log says which file to upload to `stock-apks` by hand, e.g. `com.google.android.youtube-21.30.216-arm64-v8a.apk`
 (`.apkm` for split bundles). Stock apks are checked against the original Google signatures (`sig.txt`).
-Old releases are deleted automatically: the last 10 stable and 5 dev releases are kept.
+Each release holds only the apps built in that build; the other apps stay in their older releases.
+Old releases are deleted automatically: the last 10 stable and 5 dev releases are kept, and older ones
+only while they hold the newest files of an app.
 Each build creates a GitHub release titled `YouTube <version> · Dual VoT <patches version>`
 with a changelog (YouTube version, patches/CLI versions and the patches release notes).
 Workflow permissions must allow write access (Settings → Actions → General → Workflow permissions).
@@ -106,4 +108,5 @@ Patches by [sashade8-ship-it/dual-vot-patches](https://github.com/sashade8-ship-
 ## Updates for non-root APKs
 Use [Obtainium](https://github.com/ImranR98/Obtainium): add this repository and set "Filter APKs by regular expression"
 per app: `youtube-dualvot-v.*-non-root\.apk` (root apk: `youtube-dualvot-v.*[0-9]-root\.apk`), `googlephotos-devanced-v.*-non-root\.apk` (root apk: `googlephotos-devanced-v.*[0-9]-root\.apk`), `gboard-wu-v.*\.apk`, `proton-vpn-hxreborn-v.*\.apk`, `twitch-lurk-v.*\.apk`.
-Every release contains all apps, so let Obtainium take the version from the APK, not from the release tag.
+A release holds only the apps built in it, so also set "Filter releases by title regular expression" to the app name
+(`YouTube`, `Google Photos`, `Gboard`, `Proton VPN`, `Twitch`) and let Obtainium take the version from the APK, not from the release tag.
