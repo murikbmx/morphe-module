@@ -75,24 +75,36 @@ jobs:
           if [ -z "$TAG" ]; then TAG=0; fi
           echo "NEXT_VER_CODE=$((TAG + 1))" >> $GITHUB_OUTPUT
 
-      # APKMirror answers 403 to GitHub runners: its requests go through the home WireGuard server
+      # APKMirror answers 403 to GitHub runners: its requests go through a home WireGuard server
       # (secret WG_CONFIG, a wg-quick client config; the client may reach only the internet there).
-      # Optional: without the secret, or when the server doesn't answer, the build goes on without APKMirror.
+      # Several home servers share the same keys and differ only in the UDP port: the ports in WG_PORTS
+      # (repository variable, default "51820 51821 51822") are tried in order, the first one that works is used.
+      # Optional: without the secret, or when no server answers, the build goes on without APKMirror.
       - name: WireGuard tunnel for APKMirror
         id: wg
         env:
           WG_CONFIG: ${{ secrets.WG_CONFIG }}
+          WG_PORTS: ${{ vars.WG_PORTS || '51820 51821 51822' }}
         run: |
           if [ -z "$WG_CONFIG" ]; then echo "No WG_CONFIG secret: APKMirror is not used"; exit 0; fi
           command -v wg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq wireguard-tools >/dev/null; } || :
           CONF=$(mktemp)
           chmod 600 "$CONF"
           printf '%s\n' "$WG_CONFIG" > "$CONF"
-          if NS=$(scripts/wg-netns.sh up "$CONF"); then
-            echo "APKMIRROR_NETNS=$NS" >> "$GITHUB_ENV"
-            echo "APKMirror goes through the WireGuard tunnel"
-          else
-            echo "::warning::WireGuard server unavailable: the build goes on without APKMirror"
+          NS=
+          for PORT in $WG_PORTS; do
+            # same config, only the port of the Endpoint changes
+            sed -i -E "s/^([[:space:]]*Endpoint[[:space:]]*=.*:)[0-9]+[[:space:]]*$/\1$PORT/" "$CONF"
+            echo "Trying WireGuard server on port $PORT"
+            if NS=$(scripts/wg-netns.sh up "$CONF"); then
+              echo "APKMIRROR_NETNS=$NS" >> "$GITHUB_ENV"
+              echo "APKMirror goes through the WireGuard tunnel (port $PORT)"
+              break
+            fi
+            NS=
+          done
+          if [ -z "$NS" ]; then
+            echo "::warning::No WireGuard server available (ports: $WG_PORTS): the build goes on without APKMirror"
           fi
           rm -f "$CONF"
 
