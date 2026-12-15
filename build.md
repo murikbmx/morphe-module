@@ -1,94 +1,99 @@
-Gboard: 18.8.3.1022711984-release-arm64-v8a  
 PowerampEqualizer: build-1035-bundle-play  
 ProtonVPN: 5.22.3.0  
+YouTube: 21.35.448  
+Default Morphe settings for YouTube:  
+- morphe_header_logo = PREMIUM
+- morphe_hide_end_screen_cards = true
+- morphe_hide_end_screen_suggested_video = true
+- morphe_shorts_autoplay = true
+- morphe_shorts_quality_default_wifi = 1080
+- morphe_video_quality_default_wifi = 1080  
 
-Non-root APK requires [MicroG-RE 7.6.1](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.1)  
-MicroG-RE for arm64-v8a: [microg-7.6.1-icon-arm64-v8a.apk](https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1-icon-arm64-v8a.apk)  
+Non-root APK requires [MicroG-RE 7.6.2](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2)  
+MicroG-RE for arm64-v8a: [microg-7.6.2-icon-arm64-v8a.apk](https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2/microg-7.6.2-icon-arm64-v8a.apk)  
+Root APK (*-root.apk): original package name, no MicroG (YouTube: no stream spoofing). Full apk with native libs, install it in place of the original app with root  
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube module from Play Store  
 
 Patches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)  
 Builder: [morphe-module](https://github.com/murikbmx/morphe-module), based on [revanced-magisk-module](https://github.com/j-hc/revanced-magisk-module)
   
-Patches: hxreborn/morphe-patches/patches-1.104.0.mpp  
-[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.104.0)
+Patches: hxreborn/morphe-patches/patches-1.105.0.mpp  
+[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.105.0)
 
-<details><summary>Patches release notes (v1.104.0)</summary>
+<details><summary>Patches release notes (v1.105.0)</summary>
 
-## [1.104.0](https://github.com/hxreborn/morphe-patches/compare/v1.103.0...v1.104.0) (2026-12-13)
+## [1.105.0](https://github.com/hxreborn/morphe-patches/compare/v1.104.0...v1.105.0) (2026-12-15)
 
 ### Bug Fixes
 
-* **AliExpress - Fix dark mode:** show white status bar clock and icons ([4d62400](https://github.com/hxreborn/morphe-patches/commit/4d62400c9c443d5c1e09d4c8b1aaa16f78827ec9))
-* **AliExpress - Floating navigation bar:** apply to APKMirror bundle ([1276ae6](https://github.com/hxreborn/morphe-patches/commit/1276ae6677f742b29095f5888b3651a3bd33d4db)), closes [#1302](https://github.com/hxreborn/morphe-patches/issues/1302) [#1429](https://github.com/hxreborn/morphe-patches/issues/1429)
-* **AliExpress - Remove bundle deals:** hide Home tile in UK and US ([23eac55](https://github.com/hxreborn/morphe-patches/commit/23eac55fbe8db786c2701af90d7e7cd73fc238a5)), closes [#1388](https://github.com/hxreborn/morphe-patches/issues/1388)
-* **Outlook - Summarize messages with AI BYOK:** connect to OpenCode Go ([fdd8488](https://github.com/hxreborn/morphe-patches/commit/fdd8488ef8005aa59c100eaa9224b9889f235a2d))
-* **Proton VPN - Pause VPN:** show other times once per hold ([66741ca](https://github.com/hxreborn/morphe-patches/commit/66741cac2fef5df9a8df3690f23dc3407cfc8b72))
-* **vpnify:** connect when servers send no domain ([117cb13](https://github.com/hxreborn/morphe-patches/commit/117cb135e9da3cd58040e793e14b09cfad98a852)), closes [#1422](https://github.com/hxreborn/morphe-patches/issues/1422)
+* **AliExpress - Fix dark mode:** keep status bar icons white ([dfbd421](https://github.com/hxreborn/morphe-patches/commit/dfbd42120a8d41806a91f55c1ed768dfa476d530))
+* **Cx File Explorer - Dark theme:** keep chosen theme after restart ([98e8dff](https://github.com/hxreborn/morphe-patches/commit/98e8dff17eda6bd70bb0fc012e3932b1e34f1418)), closes [#1518](https://github.com/hxreborn/morphe-patches/issues/1518)
+* **Outlook - Summarize messages with AI BYOK:** add to selection menu ([8e0ec61](https://github.com/hxreborn/morphe-patches/commit/8e0ec614a5d54259a59823bb9daa598c502a5472))
+* **Proton VPN - Floating navigation bar:** match stock Home scrolling ([7e4fbe4](https://github.com/hxreborn/morphe-patches/commit/7e4fbe4e387755cc33a51654fa6bc50181db2678)), closes [#1510](https://github.com/hxreborn/morphe-patches/issues/1510)
+* **Public - Hide ads:** keep feed clear of under-post and full-page ads ([113c10e](https://github.com/hxreborn/morphe-patches/commit/113c10e12b59df9151e5112ca1d689a1345683c2)), closes [#1513](https://github.com/hxreborn/morphe-patches/issues/1513)
+* **TradingView - Spoof signature:** receive alert notifications ([b66f4a7](https://github.com/hxreborn/morphe-patches/commit/b66f4a76dc0201eec40a0cfefd3e531b4c2c3468)), closes [#1517](https://github.com/hxreborn/morphe-patches/issues/1517)
 
 ### New Features
 
-* **AliExpress - Claim GoGo Match check-in:** collect reward on launch ([9eff1cb](https://github.com/hxreborn/morphe-patches/commit/9eff1cb7658409e689ea44c4e1525ee67fb2626b)), closes [#1428](https://github.com/hxreborn/morphe-patches/issues/1428)
-* **AliExpress - Remove bundle deals:** add switch to hide SuperDeals ([679e413](https://github.com/hxreborn/morphe-patches/commit/679e413a0e8ba1d45f0b890310e1907b08220ea2))
-* **AliExpress - Remove bundle deals:** hide box on Home ([c9938cc](https://github.com/hxreborn/morphe-patches/commit/c9938cc79f11ae9ffac2d0768603dbaefb17fa23))
-* **AliExpress - Remove bundle deals:** hide tile beside SuperDeals ([747bc51](https://github.com/hxreborn/morphe-patches/commit/747bc51f28bbbebb1fc3db3c26949c37249ed250)), closes [#1388](https://github.com/hxreborn/morphe-patches/issues/1388)
-* **Chipolo - GmsCore support:** run on phones without Google services ([da3f112](https://github.com/hxreborn/morphe-patches/commit/da3f1127105df0495d84e6eb01f5fde06990317d))
-* **MBC Shahid - Android TV support:** open home screen in phone layout ([bf3bac2](https://github.com/hxreborn/morphe-patches/commit/bf3bac291ad63e527c5f0dac26b562cd8235ad0f)), closes [#1425](https://github.com/hxreborn/morphe-patches/issues/1425)
-* **Outlook - Summarize messages with AI BYOK:** add quick prompts ([9f3633e](https://github.com/hxreborn/morphe-patches/commit/9f3633ee7c63a183d4056a95d04e1c6ccbc70a39))
-* **Outlook - Summarize messages with AI BYOK:** add thread summaries ([39bc7f0](https://github.com/hxreborn/morphe-patches/commit/39bc7f07f6dcbcbe276ccd631961891c69a67267))
-* **Outlook - Summarize messages with AI BYOK:** ask follow-up questions ([b11f8c4](https://github.com/hxreborn/morphe-patches/commit/b11f8c4f993c060359fd5cecf3ec54a3c63a3369)), closes [#1407](https://github.com/hxreborn/morphe-patches/issues/1407)
-* **Outlook - Summarize messages with AI BYOK:** edit system prompt ([2644543](https://github.com/hxreborn/morphe-patches/commit/2644543ed4bb299dc887d69a2872ba5bee967cdf))
-* **Outlook - Summarize messages with AI BYOK:** remember summaries ([cfe3540](https://github.com/hxreborn/morphe-patches/commit/cfe3540710023cf1903e235734c2511ce59f91a2))
-* **Outlook - Summarize messages with AI BYOK:** show token usage ([b7d949f](https://github.com/hxreborn/morphe-patches/commit/b7d949fd23cba778f387e8e53370c287412ee39f))
-* **Outlook - Summarize messages with AI BYOK:** summarize from inbox ([265221c](https://github.com/hxreborn/morphe-patches/commit/265221cda839321983ef932e772fe045bf43bb46))
-* **Outlook - Summarize messages with AI BYOK:** use answer as reply ([f81da54](https://github.com/hxreborn/morphe-patches/commit/f81da54817917a61951e7758e2e74b2d42050407))
-* **Showly - Disable analytics:** stop crash reports and ad tracking ([e7702a9](https://github.com/hxreborn/morphe-patches/commit/e7702a93b870deae60958bb27a3c7aa950961aaa)), closes [#1432](https://github.com/hxreborn/morphe-patches/issues/1432)
-* update to Patcher 2.9.0 ([29ee699](https://github.com/hxreborn/morphe-patches/commit/29ee6994bc365a728476a66a74818239e16f5689))
+* **AliExpress - Remove bundle deals:** hide SuperDeals by default ([48175c9](https://github.com/hxreborn/morphe-patches/commit/48175c9c931a1aeef17781d1f510df46c9f4c89c))
+* **Hidden Settings - GmsCore support:** sign in with Google ([f0e6700](https://github.com/hxreborn/morphe-patches/commit/f0e67007014d65d2c4ce0ddbbfcb4ead9fdc1ba4))
+* **Hidden Settings - Remove ads:** hide banner and interstitial ads ([75cc0d7](https://github.com/hxreborn/morphe-patches/commit/75cc0d76aee9f526446b8276b454a8ed494b040f))
+* **Hidden Settings - Unlock premium:** unlock AI assistant and premium ([520333b](https://github.com/hxreborn/morphe-patches/commit/520333b7b1ab788fd55ac3ad6b9ec3e4daeec0ac))
+* **Outlook - Floating navigation bar:** show tabs in glass bar ([b2a5b2d](https://github.com/hxreborn/morphe-patches/commit/b2a5b2db3faa9a1f650fd7d7499b2a34c740018d)), closes [#1444](https://github.com/hxreborn/morphe-patches/issues/1444)
+* **Showly - Disable analytics:** stop Play Billing diagnostics ([872be8a](https://github.com/hxreborn/morphe-patches/commit/872be8a0bdcd842ddf3ea65222835fd73635a9bb)), closes [#1432](https://github.com/hxreborn/morphe-patches/issues/1432)
+* **Viber - Hide Viber Out and channel promotions:** hide keypad banner ([83254db](https://github.com/hxreborn/morphe-patches/commit/83254dba9609ab0f23decab728f22b842aa9f407)), closes [#1506](https://github.com/hxreborn/morphe-patches/issues/1506)
+* **Viber - Patches menu:** add Russian translation ([8287bce](https://github.com/hxreborn/morphe-patches/commit/8287bce80a050ed2d3921e080cc8a38564f130b3)), closes [#1452](https://github.com/hxreborn/morphe-patches/issues/1452)
 
 ### Updated App Support
 
-* **All-In-One Calculator:** add support for `3.4.4` ([cdab23c](https://github.com/hxreborn/morphe-patches/commit/cdab23c53c0c9c429ef5ba09a9e02143a6511012)), closes [#1370](https://github.com/hxreborn/morphe-patches/issues/1370)
-* **blockit:** add support for `2.3.5` and `2.3.6` ([892e558](https://github.com/hxreborn/morphe-patches/commit/892e5580da60b12736ed273fe6352e531b80b639)), closes [#1418](https://github.com/hxreborn/morphe-patches/issues/1418)
-* **Ground News:** add support for `5.3.0` ([d9ee9c5](https://github.com/hxreborn/morphe-patches/commit/d9ee9c5ec9ab42820e86e08b46cd718711e48051)), closes [#1413](https://github.com/hxreborn/morphe-patches/issues/1413)
-* **LingoDeer:** add support for `2.99.428` ([5c9fee2](https://github.com/hxreborn/morphe-patches/commit/5c9fee2e3585a484eb387c6167ac7d6f0a116f77)), closes [#1353](https://github.com/hxreborn/morphe-patches/issues/1353)
-* **Proton Authenticator:** add support for `1.4.0` ([9f0f18b](https://github.com/hxreborn/morphe-patches/commit/9f0f18b26bf657a0085b85cde27ece019b9ff70d)), closes [#1447](https://github.com/hxreborn/morphe-patches/issues/1447)
-* **vpnify:** add support for `2.3.2` ([f2f328a](https://github.com/hxreborn/morphe-patches/commit/f2f328a85d4fbf3d36d16d16495bf7be434958a5)), closes [#1422](https://github.com/hxreborn/morphe-patches/issues/1422)
+* **AT Theme Studio:** add support for `1.3.0` ([3d504a3](https://github.com/hxreborn/morphe-patches/commit/3d504a37847b2e21608ad648ce947817f9764e36)), closes [#1459](https://github.com/hxreborn/morphe-patches/issues/1459)
+* **botim:** add support for `4.23.1` ([3466b4c](https://github.com/hxreborn/morphe-patches/commit/3466b4c842367b3f961cf7788a9ccb40581d5087)), closes [#1465](https://github.com/hxreborn/morphe-patches/issues/1465)
+* **Echo Equalizer:** add support for `10.4` ([f747f64](https://github.com/hxreborn/morphe-patches/commit/f747f64de9703d083558cdd773eab5bc45d73768)), closes [#1470](https://github.com/hxreborn/morphe-patches/issues/1470)
+* **ExifTool for photo and video:** add support for `5.1.5-gms` ([d8d5997](https://github.com/hxreborn/morphe-patches/commit/d8d5997506e32abfcedd06025634552a60d26f76)), closes [#1471](https://github.com/hxreborn/morphe-patches/issues/1471)
+* **Fddb:** add support for `v7.11.1-Build-1-gms-release` ([e3565ce](https://github.com/hxreborn/morphe-patches/commit/e3565cebd9615308cb0c11dea9c8c89e409c2f79)), closes [#1472](https://github.com/hxreborn/morphe-patches/issues/1472)
+* **Film(ish):** add support for `1.2.4` ([c1e3c66](https://github.com/hxreborn/morphe-patches/commit/c1e3c6674147484421a9c62f9e754a51e9bb26f9)), closes [#1473](https://github.com/hxreborn/morphe-patches/issues/1473)
+* **Habitify:** add support for `56.0.0` ([d367db7](https://github.com/hxreborn/morphe-patches/commit/d367db77ded6b90e92030bcba25c3898b54eac61)), closes [#1476](https://github.com/hxreborn/morphe-patches/issues/1476)
+* **Hypic:** add support for `10.5.0` ([298b7b3](https://github.com/hxreborn/morphe-patches/commit/298b7b39a8a5312788859d4cd3445b84c8b064c3)), closes [#1477](https://github.com/hxreborn/morphe-patches/issues/1477)
+* **imo:** add support for `2026.11.1041` ([5bdeaed](https://github.com/hxreborn/morphe-patches/commit/5bdeaedd459ad4a4b8baa54adb0623aebe2814e6)), closes [#1478](https://github.com/hxreborn/morphe-patches/issues/1478)
+* **Liftoff:** add support for `2.18.7` ([98532f9](https://github.com/hxreborn/morphe-patches/commit/98532f9a0275ddb293e61881d30b5ee689ae2108)), closes [#1479](https://github.com/hxreborn/morphe-patches/issues/1479)
+* **LocalSend:** add support for `1.19.1` ([2a8a04d](https://github.com/hxreborn/morphe-patches/commit/2a8a04d37675e181121f9f94cb50b7c6eddf04b6)), closes [#1480](https://github.com/hxreborn/morphe-patches/issues/1480)
+* **MangaTime:** add support for `1.27.2` ([3002a6a](https://github.com/hxreborn/morphe-patches/commit/3002a6ad71d0a1b0221b4ae6132e876af0ac94e4)), closes [#1481](https://github.com/hxreborn/morphe-patches/issues/1481)
+* **Medal:** add support for `7.8.0` ([ef0dc90](https://github.com/hxreborn/morphe-patches/commit/ef0dc90ab0c95f186f9edbc054b49e5ba25861b6)), closes [#1482](https://github.com/hxreborn/morphe-patches/issues/1482)
+* **MemoNeet:** add support for `64.2` ([842e351](https://github.com/hxreborn/morphe-patches/commit/842e351b108957340fa33ccfe59c86477cf84d9c)), closes [#1483](https://github.com/hxreborn/morphe-patches/issues/1483)
+* **Monet Launcher:** add support for `1.1.8` ([fdaf557](https://github.com/hxreborn/morphe-patches/commit/fdaf5573a18d23efe14085875f1a704a8060b3dd)), closes [#1484](https://github.com/hxreborn/morphe-patches/issues/1484)
+* **Proton Mail:** add support for `7.12.14` ([10b181b](https://github.com/hxreborn/morphe-patches/commit/10b181b93c2455dfdf21b54d22c50fbc51777841)), closes [#1488](https://github.com/hxreborn/morphe-patches/issues/1488)
 
 </details>
 
-Patches: jasonwu1994/Gboard-patches/patches-5.1.0.mpp  
-[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.1.0)
+CLI: MorpheApp/morphe-cli/morphe-desktop-2.7.0-all.jar  
+Patches: sashade8-ship-it/dual-vot-patches/patches-2.6.0-dualvot.8.6.0.mpp  
+[Changelog](https://github.com/sashade8-ship-it/dual-vot-patches/releases/tag/v2.6.0-dualvot.8.6.0)
 
-<details><summary>Patches release notes (v5.1.0)</summary>
+<details><summary>Patches release notes (v2.6.0-dualvot.8.6.0)</summary>
 
-### ✨ New Features
+## Dual VoT Patches 2.6.0-dualvot.8.6.0
 
-* **Gboard:** **Second Toolbar Row**: add **Auto-close after tap**. When it is on, tapping a button on the second toolbar row hides the row.
-  * Add **Pin second toolbar** in **Edit toolbar buttons** to switch this right from the keyboard: a filled pin keeps the row open, an outlined pin hides it after a tap.
-* **Gboard:** **Frosted Glass**: the emoji, GIF and sticker pages now get the Frosted Glass effect too.
-  * The bottom toolbar follows **Background transparency**, like the keyboard background.
-  * The tabs on the bottom toolbar and the search box and back button in the top-left corner follow **Key transparency**, like the keys. The selected tab keeps the theme's accent color.
+Stable automated update based on Morphe Patches 2.6.0.
 
-### 🐛 Bug Fixes
+### Included
 
-* **Gboard:** **Clipboard**: fix a just-copied clip staying in "Recent" after you pin it, while the "Pinned" section stays empty.
+- Google/other and Yandex voice-over translation in one patch bundle.
+- Separate player controls with mutual exclusion.
+- Dual VoT volume controls and automatic reset when the video changes.
+- Requests for previously untranslated Yandex videos.
 
-### ✨ 新功能
+### Validation
 
-* **Gboard:** **第二排工具列**：新增**點擊後自動收起**。開啟後，點擊第二排的按鈕會自動收起第二排。
-  * 在**編輯第二排按鈕**加入**釘選第二排工具列**，即可直接在鍵盤上切換：實心圖釘表示保持開啟，空心圖釘表示點擊後收起。
-* **Gboard:** **磨砂玻璃**：表情符號、GIF 和貼圖頁面也套用磨砂玻璃效果。
-  * 底部工具列會跟鍵盤背景一樣，套用**背景透明度**。
-  * 底部的分頁按鈕、左上角的搜尋框和返回按鈕，會跟按鍵一樣套用**按鍵透明度**；選中的分頁維持主題的強調色。
+- Android patch bundle compiled successfully.
+- Both translation patches are present in generated metadata.
+- Required Dual VoT integration sources and bundle manifest were verified.
 
-### 🐛 修復
+This release was produced automatically. Runtime regressions that cannot be
+detected by compilation should be reported in this repository.
 
-* **Gboard:** **剪貼簿**：修復釘選剛複製的剪貼簿項目後，項目仍留在「最近」、「已固定」區卻是空的問題。
-
-</details>
-
-CLI: MorpheApp/morphe-cli/morphe-desktop-2.7.0-all.jar    
+</details>  
 
 Skipped:  
+Gboard: jasonwu1994/Gboard-patches/patches-5.1.0.mpp
 GooglePhotos: RookieEnough/De-Vanced/patches-1.6.6.mpp
-Twitch: jordanwoodson/lurk-morphe-patches/patches-1.25.1.mpp
-YouTube: sashade8-ship-it/dual-vot-patches/patches-2.5.0-dualvot.8.6.0.mpp  
+Twitch: jordanwoodson/lurk-morphe-patches/patches-1.25.1.mpp  
