@@ -1,6 +1,6 @@
 {
-  "version": "v8.2.1.1030128190 (patches 1.7.0)",
-  "versionCode": 77,
-  "zipUrl": "https://github.com/murikbmx/morphe-module/releases/download/77/googlephotos-devanced-module-v8.2.1.1030128190-arm64-v8a-1.7.0.zip",
+  "version": "v8.2.1.1030128190 (patches 1.8.0)",
+  "versionCode": 78,
+  "zipUrl": "https://github.com/murikbmx/morphe-module/releases/download/78/googlephotos-devanced-module-v8.2.1.1030128190-arm64-v8a-1.8.0.zip",
   "changelog": "https://raw.githubusercontent.com/murikbmx/morphe-module/update/build.md"
 }
