@@ -1,14 +1,7 @@
+Gboard: 18.8.3.1022711984-release-arm64-v8a  
 GooglePhotos: 8.2.1.1030128190  
 PowerampEqualizer: build-1035-bundle-play  
 ProtonVPN: 5.22.38.0  
-YouTube: 21.35.448  
-Default Morphe settings for YouTube:  
-- morphe_header_logo = PREMIUM
-- morphe_hide_end_screen_cards = true
-- morphe_hide_end_screen_suggested_video = true
-- morphe_shorts_autoplay = true
-- morphe_shorts_quality_default_wifi = 1080
-- morphe_video_quality_default_wifi = 1080  
 
 Non-root APK requires [MicroG-RE 8.0.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0)  
 MicroG-RE for arm64-v8a: [microg-8.0.0-icon-arm64-v8a.apk](https://github.com/MorpheApp/MicroG-RE/releases/download/8.0.0/microg-8.0.0-icon-arm64-v8a.apk)  
@@ -18,64 +11,59 @@ Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach the YouTube
 Patches: [dual-vot-patches](https://github.com/sashade8-ship-it/dual-vot-patches)  
 Builder: [morphe-module](https://github.com/murikbmx/morphe-module), based on [revanced-magisk-module](https://github.com/j-hc/revanced-magisk-module)
   
-Patches: hxreborn/morphe-patches/patches-1.111.0.mpp  
-[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.111.0)
+Patches: hxreborn/morphe-patches/patches-1.112.0.mpp  
+[Changelog](https://github.com/hxreborn/morphe-patches/releases/tag/v1.112.0)
 
-<details><summary>Patches release notes (v1.111.0)</summary>
+<details><summary>Patches release notes (v1.112.0)</summary>
 
-## [1.111.0](https://github.com/hxreborn/morphe-patches/compare/v1.110.0...v1.111.0) (2026-12-25)
+## [1.112.0](https://github.com/hxreborn/morphe-patches/compare/v1.111.0...v1.112.0) (2026-12-26)
 
 ### Bug Fixes
 
-* **clever-tanken - GmsCore support:** keep app open on map tab ([26246ae](https://github.com/hxreborn/morphe-patches/commit/26246ae1af704612800fad1cbdad2079d8df998d))
-* **clever-tanken - GmsCore support:** open map without GmsCore location ([e9385bc](https://github.com/hxreborn/morphe-patches/commit/e9385bc21419d5a0839121b47633a71bd215d96f))
-* **DeepSeek - Patches menu:** improve Simplified Chinese wording ([f5abf26](https://github.com/hxreborn/morphe-patches/commit/f5abf26340a1cc915fc62c49c54b226f7f20ca38))
-* **DeepSeek:** swipe up for new chat in short and streaming chats ([5748cb9](https://github.com/hxreborn/morphe-patches/commit/5748cb93564d1ae60afd2adac4a81566988afac1))
-* **ForusApp - Unlock premium:** patch full app bundle ([cc2f7d9](https://github.com/hxreborn/morphe-patches/commit/cc2f7d9ffe02c5d786c4cb89b15fa99b394fab99))
-* **GmsCore support:** open map screens on phones without GmsCore ([21db797](https://github.com/hxreborn/morphe-patches/commit/21db797e930be8a1294bce40c11e420c8b41a334))
-* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for 4K ([27f9b68](https://github.com/hxreborn/morphe-patches/commit/27f9b68a2214a69dfd48c4a222ea032d9ea68761))
-* **MovieBox - Unlock premium:** adapt to 24/12/2026 changes for accounts ([f9012ba](https://github.com/hxreborn/morphe-patches/commit/f9012ba2031b7112af06ae5cb72f06ee65ed78f7))
-* **MovieBox - Unlock premium:** adapt to 24/12/2026 film limit ([d45d329](https://github.com/hxreborn/morphe-patches/commit/d45d3290a2d6583d461337fd422fc704c987a35e))
-* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 film limit ([58b010b](https://github.com/hxreborn/morphe-patches/commit/58b010b88990d4e9a5cab29c70d45bbc5aa6cab6))
-* **MovieBox TV - Fix quality selection:** adapt to 24/12/2026 refusals ([f2c285b](https://github.com/hxreborn/morphe-patches/commit/f2c285bfda98d50708bbb3091cceac10610e6c66))
-* **MovieBox TV - Fix quality selection:** play full episodes and films ([197987a](https://github.com/hxreborn/morphe-patches/commit/197987a082e87bf4e16d331da493ecff08c778bb))
-* **Nextdoor - Sanitize sharing links:** remove account and share IDs ([3dee608](https://github.com/hxreborn/morphe-patches/commit/3dee6087182dad11e917c5462b88e7df3fc2fbaa))
-* **Proton VPN - Split tunneling rules:** detect banks and NFC wallets ([b4dccf3](https://github.com/hxreborn/morphe-patches/commit/b4dccf3d10dc55db9b485d1bda55ec01f1706ce7))
-* **Proton VPN - Split tunneling rules:** detect US banks and brokerages ([d35f5eb](https://github.com/hxreborn/morphe-patches/commit/d35f5eb443433369a5abebe9b08ae9e4ff9a28f3))
-* **Proton VPN - Split tunneling rules:** keep matches on partial scans ([9ea283a](https://github.com/hxreborn/morphe-patches/commit/9ea283aa0d09ef174caf917e64597f0e655af9ef))
-* **Proton VPN - Split tunneling rules:** retry failed app scans ([c60590e](https://github.com/hxreborn/morphe-patches/commit/c60590ec391389694f69a5e5e2f4fb9c93943671))
-* **Proton VPN - Split tunneling rules:** skip system apps in No category ([98161bb](https://github.com/hxreborn/morphe-patches/commit/98161bb08767c8ae9fd20f4d093138cd76d7a0ca))
-* **Proton VPN - Split tunneling rules:** skip unread uncategorized apps ([46fef3c](https://github.com/hxreborn/morphe-patches/commit/46fef3c2deaa6e6089706fdb9cd480b98f11bf76))
-* **TradingView - Unlock chart features:** show drawings in replay ([704f984](https://github.com/hxreborn/morphe-patches/commit/704f98433eb120383353e8987cbe0e6621714f5a))
-* **TradingView - Unlock chart features:** start replay at any chosen bar ([91a18e6](https://github.com/hxreborn/morphe-patches/commit/91a18e6f05fa6d698029d4301c8ffe9b82c24123))
-* **TradingView - Unlock chart features:** start replay at chosen date ([5c091cf](https://github.com/hxreborn/morphe-patches/commit/5c091cfe65b13cb0cfd6baa5135145fddbb2bc34)), closes [#1656](https://github.com/hxreborn/morphe-patches/issues/1656)
-* **Xtream Player - Full Android Auto screen:** support Video in motion ([eb28d51](https://github.com/hxreborn/morphe-patches/commit/eb28d51c7ab6f8d976049fdbc1172a5b3012375d))
+* **GmsCore support:** register for notifications after MicroG reinstall ([6f51f94](https://github.com/hxreborn/morphe-patches/commit/6f51f94d3eb9c498200e6021411e554eb337b606))
+* **MovieBox TV - Fix quality selection:** select quality by touch ([837fc5a](https://github.com/hxreborn/morphe-patches/commit/837fc5ace1f928f07dc6971cb2e2ca2215b4fd26))
+* **MovieBox:** adapt to 25/12/2026 changes for 1080p and 4K ([1812d0c](https://github.com/hxreborn/morphe-patches/commit/1812d0c37b467444c7b67188a83ac0095f28ddaa))
+* **MovieBox:** request website files like the site player ([f22c3ba](https://github.com/hxreborn/morphe-patches/commit/f22c3ba8fc428899157402c62d6a4d5685939d5c))
+* **MovieBox:** restart after choosing a region ([540238f](https://github.com/hxreborn/morphe-patches/commit/540238fab0841cc4d5a82b35d34561658dff2681))
 
 ### New Features
 
-* **AliExpress - Clone app:** install separate app with its own account ([e8790c1](https://github.com/hxreborn/morphe-patches/commit/e8790c149ad16f8fd2e64fd9259098c19ca6c2cb))
-* **clever-tanken - Disable tracking:** block usage and network reports ([9988587](https://github.com/hxreborn/morphe-patches/commit/9988587e335732bf0331a1ccd62c8ac3152d32d0))
-* **clever-tanken - Disable tracking:** skip consent screen at launch ([396d1a1](https://github.com/hxreborn/morphe-patches/commit/396d1a1cab8ee028c8faea86b6c4e8500c0c77d1))
-* **clever-tanken - GmsCore support:** show map with price markers ([f6030a6](https://github.com/hxreborn/morphe-patches/commit/f6030a6e59c87d2763bc7a458cb74bcfa5fd02df))
-* **clever-tanken - Remove ads:** clear station lists and menu ([43ee19a](https://github.com/hxreborn/morphe-patches/commit/43ee19a06e636ac6ebca7bf07729706bafcbbd8a))
-* **DeepSeek:** swipe up at bottom of chat to start new one ([d8b532d](https://github.com/hxreborn/morphe-patches/commit/d8b532dc2ee7c2c717da746d2c2afa59a12fdaf8)), closes [#1655](https://github.com/hxreborn/morphe-patches/issues/1655)
-* **DeepSeek:** switch between saved accounts ([4469806](https://github.com/hxreborn/morphe-patches/commit/44698062a472dada01954b65cf0c0ee4b6ba3d0c))
-* **Keepa - Amazon wishlist sync:** pick public list by pasting its link ([cf84045](https://github.com/hxreborn/morphe-patches/commit/cf8404528e0f8e78b469a51f4d0f96b9865a0494))
-* **Margins - Hide home cards:** remove book suggestions and club prompt ([f787fbc](https://github.com/hxreborn/morphe-patches/commit/f787fbc807ccf4364d781f18ef31f15397a5aafb))
-* **MovieBox - Unlock premium:** set your own download connection limit ([b889d9d](https://github.com/hxreborn/morphe-patches/commit/b889d9de95ff08b4726af5325851c34b735fb35a))
-* **Nextdoor - Remove sponsored posts:** remove ads above comments ([59744dc](https://github.com/hxreborn/morphe-patches/commit/59744dcbd8b4786dfcf7d33c2381e2918b82166e))
-* **Pepper - Hide Club popups:** keep deals in view after voting ([3995ede](https://github.com/hxreborn/morphe-patches/commit/3995edeb4155e2e26eaf4c16c8e84af590d51991))
-* **Proton Mail - M3E loading indicator:** replace loading spinners ([c669e5b](https://github.com/hxreborn/morphe-patches/commit/c669e5b23208d17e0f80e337c1c49cdd7b7ec6fb))
-* **Proton VPN:** Add split tunneling rule categories ([dc10c14](https://github.com/hxreborn/morphe-patches/commit/dc10c1457be547069161bda7e5481ce6f668ca4c))
-* **Punto - Unlock premium:** remove ads and upgrade prompts ([6950d9f](https://github.com/hxreborn/morphe-patches/commit/6950d9f19891e1d827f2dfd7b191829f02516adb))
-* **TradingView:** show Ultimate badge next to your username ([2083935](https://github.com/hxreborn/morphe-patches/commit/2083935ac781d980416ee17a7596442ca3680a07))
-* **Weekly Calendar - Disable tracking:** stop Firebase and billing logs ([8cfc973](https://github.com/hxreborn/morphe-patches/commit/8cfc97302691b501501594b36d092fe2d35f6709))
-* **Weekly Calendar - Unlock premium:** use search and note export ([2f57e08](https://github.com/hxreborn/morphe-patches/commit/2f57e08f7eb65ccf0b37598471bfea49ed748cba))
-* **Word Finder - Disable tracking:** stop Firebase data ([03eed63](https://github.com/hxreborn/morphe-patches/commit/03eed63149ed9a338591ffdc3703b735358a4c1c))
-* **Word Finder - Remove ads:** open Ghost Mode without video or offers ([54caddd](https://github.com/hxreborn/morphe-patches/commit/54caddd1cc5442f85f6cf66c80344cb08415384a))
+* **Duolingo - Linear lesson progress:** show real progress in the lesson bar ([f19fc0e](https://github.com/hxreborn/morphe-patches/commit/f19fc0e278ee2a95895cdfdcb4ca031e9cbf1850))
+* **GmsCore support:** add MicroG 8 ([3234e52](https://github.com/hxreborn/morphe-patches/commit/3234e526ca62a136fdbb6b70f506cda17074097c))
+* **GmsCore support:** show which MicroG version to install ([bf86e72](https://github.com/hxreborn/morphe-patches/commit/bf86e7297ec72dd4caa89672cf8e797f0ade4b57))
+* **MovieBox TV - Fix region selection:** show the chosen region ([d55d88f](https://github.com/hxreborn/morphe-patches/commit/d55d88f3be8cd4bded03025717da62fc1bf64385))
+* **MovieBox:** choose content region from a list with flags ([f8d4ddc](https://github.com/hxreborn/morphe-patches/commit/f8d4ddcbaf12118cd28e1499be041c25f3d7011d))
+* **MovieBox:** get new website headers without repatching ([a4c0c66](https://github.com/hxreborn/morphe-patches/commit/a4c0c665e07209e5b3410886450b4e9701540366))
+* **MovieBox:** hide Home sections and choose content country ([55bcee3](https://github.com/hxreborn/morphe-patches/commit/55bcee3f4932829bddb866520e2efb2de37c09d6))
+* **Proton Mail - Choose launcher icon:** add three Proton icon colors ([259ae03](https://github.com/hxreborn/morphe-patches/commit/259ae0308079319d1660002d19fbb7d8913c18c5))
+* **Ultimate Guitar - Fix silent audio:** play strumming after pauses ([45b871a](https://github.com/hxreborn/morphe-patches/commit/45b871aaadb0350a58f177b296753eca28676a15))
 
 </details>
 
+Patches: jasonwu1994/Gboard-patches/patches-5.2.0.mpp  
+[Changelog](https://github.com/jasonwu1994/Gboard-patches/releases/tag/v5.2.0)
+
+<details><summary>Patches release notes (v5.2.0)</summary>
+
+### ✨ New Features
+
+* **Gboard:** add **Show All Emoji**. Gboard hides emoji that your system font can't draw; turn this on to keep them in the emoji panel.
+  * These emoji usually appear as empty boxes on your device, but the person you send them to may see them normally.
+  * The settings page shows how many emoji your device is missing, what they look like, and which emoji sit next to them in the panel, so you can tell the boxes apart. This list is available even when the feature is off.
+  * Off by default. Restart Gboard after turning it on or off.
+  * Emoji images are downloaded from Google Noto Emoji when you open the settings page. If a download fails, only the code point is shown.
+
+### ✨ 新功能
+
+* **Gboard:** 新增**顯示所有表情符號**。Gboard 會隱藏系統字型無法顯示的表情符號，開啟後會將它們保留在表情符號面板中。
+  * 這些表情符號在你的裝置上通常顯示為方框，但對方的裝置仍可能正常顯示。
+  * 設定頁會列出這台裝置缺少的表情符號數量、實際圖片，以及它們在面板中的左右相鄰表情符號，方便辨認面板上的方框。功能關閉時也能查看。
+  * 預設關閉，開啟或關閉後需要重新啟動 Gboard。
+  * 開啟設定頁時會從 Google Noto Emoji 下載圖片；下載失敗時只顯示字碼。
+
+</details>
+
+CLI: MorpheApp/morphe-cli/morphe-desktop-2.8.0-all.jar  
 Patches: MorpheApp/morphe-patches/patches-2.8.0.mpp  
 [Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0)
 
@@ -282,47 +270,29 @@ Patches: MorpheApp/morphe-patches/patches-2.8.0.mpp
 
 </details>
 
-Patches: RookieEnough/De-Vanced/patches-1.8.0.mpp  
-[Changelog](https://github.com/RookieEnough/De-Vanced/releases/tag/v1.8.0)
+Patches: RookieEnough/De-Vanced/patches-2.0.0.mpp  
+[Changelog](https://github.com/RookieEnough/De-Vanced/releases/tag/v2.0.0)
 
-<details><summary>Patches release notes (v1.8.0)</summary>
+<details><summary>Patches release notes (v2.0.0)</summary>
 
-## [1.8.0](https://github.com/RookieEnough/De-Vanced/compare/v1.7.0...v1.8.0) (2026-12-25)
+## [2.0.0](https://github.com/RookieEnough/De-Vanced/compare/v1.8.0...v2.0.0) (2026-12-26)
+
+### ⚠ BREAKING CHANGES
+
+* De-Vanced now uses Morphe Patcher 2.0, and releases are signed with a new key.
 
 ### ✨ New Features
 
-* **Google Photos - MicroG support:** Use Morphe MicroG 8.0 ([#203](https://github.com/RookieEnough/De-Vanced/issues/203)) ([f001735](https://github.com/RookieEnough/De-Vanced/commit/f001735efe8e605b58bcf32523e3b2c0b2d8807e))
+* Use Morphe Patcher 2.0 and a new signing key ([9348163](https://github.com/RookieEnough/De-Vanced/commit/934816372e2cb6e1ac01231902f16a73f3f3c215))
 
-</details>
+### 🐛 Bug Fixes
 
-CLI: MorpheApp/morphe-cli/morphe-desktop-2.8.0-all.jar  
-Patches: sashade8-ship-it/dual-vot-patches/patches-2.8.0-dualvot.8.6.1.mpp  
-[Changelog](https://github.com/sashade8-ship-it/dual-vot-patches/releases/tag/v2.8.0-dualvot.8.6.1)
-
-<details><summary>Patches release notes (v2.8.0-dualvot.8.6.1)</summary>
-
-## Dual VoT Patches 2.8.0-dualvot.8.6.1
-
-Stable automated update based on Morphe Patches 2.8.0.
-
-### Included
-
-- Google/other and Yandex voice-over translation in one patch bundle.
-- Separate player controls with mutual exclusion.
-- Dual VoT volume controls and automatic reset when the video changes.
-- Requests for previously untranslated Yandex videos.
-
-### Validation
-
-- Android patch bundle compiled successfully.
-- Both translation patches are present in generated metadata.
-- Required Dual VoT integration sources and bundle manifest were verified.
-
-This release was produced automatically. Runtime regressions that cannot be
-detected by compilation should be reported in this repository.
+* **Peacock TV - Hide ads:** Match the final method of 7.9.21 ([cd8d1bd](https://github.com/RookieEnough/De-Vanced/commit/cd8d1bd1d8feb56c8fd6016a6ec87ade5375892e))
+* Remove Angulus patch that no longer works with current app versions ([2c0e235](https://github.com/RookieEnough/De-Vanced/commit/2c0e235b833009b169f153a1ddca269a95205031))
+* Remove NU.nl patches that no longer work with current app versions ([ea6ccae](https://github.com/RookieEnough/De-Vanced/commit/ea6ccaee76a956ac6e4edccf6887ae7b016e4d46))
 
 </details>  
 
 Skipped:  
-Gboard: jasonwu1994/Gboard-patches/patches-5.1.1.mpp
-Twitch: jordanwoodson/lurk-morphe-patches/patches-1.31.1.mpp  
+Twitch: jordanwoodson/lurk-morphe-patches/patches-1.31.1.mpp
+YouTube: sashade8-ship-it/dual-vot-patches/patches-2.8.0-dualvot.8.6.1.mpp  
