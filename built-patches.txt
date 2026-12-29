@@ -1,5 +1,5 @@
 GboardLite|kveld9/kveld-morphe-patches/patches-2.11.0.mpp
-Gboard|jasonwu1994/Gboard-patches/patches-5.2.0.mpp
+Gboard|jasonwu1994/Gboard-patches/patches-5.3.0.mpp
 GooglePhotos|RookieEnough/De-Vanced/patches-2.0.0.mpp
 PowerampEqualizer|hxreborn/morphe-patches/patches-1.115.0.mpp
 ProtonVPN|hxreborn/morphe-patches/patches-1.115.0.mpp
